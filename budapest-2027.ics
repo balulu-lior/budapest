@@ -1,0 +1,577 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//budapest-trip//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:בודפשט 2027
+X-WR-TIMEZONE:Europe/Budapest
+BEGIN:VTIMEZONE
+TZID:Europe/Budapest
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Asia/Jerusalem
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0300
+TZNAME:IDT
+DTSTART:19700327T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU;BYMONTHDAY=23,24,25,26,27,28,29
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0200
+TZNAME:IST
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:bud2027-0@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Asia/Jerusalem:20270325T023000
+DTEND;TZID=Asia/Jerusalem:20270325T030000
+SUMMARY:יציאה לנתב"ג ✈️
+LOCATION:Ben Gurion Airport
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 30 דקות: יציאה לנתב
+ "ג ✈️. יש להתכונן ליציאה!
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-1@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Asia/Jerusalem:20270325T060000
+DTEND;TZID=Asia/Jerusalem:20270325T083500
+SUMMARY:טיסה LY2365 לבודפשט
+LOCATION:Ben Gurion Airport
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד שעה: טיסה LY2365 לבוד
+ פשט. יש להתכונן ליציאה!
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-2@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270325T091500
+DTEND;TZID=Europe/Budapest:20270325T100000
+SUMMARY:אוטובוס 100E לעיר (יורדים ב-Astoria)
+LOCATION:Budapest Airport Terminal 2
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 15 דקות: אוטובוס 100E
+  לעיר (יורדים ב-Astoria). יש להתכונן ליציאה!
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-3@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270325T100000
+DTEND;TZID=Europe/Budapest:20270325T102000
+SUMMARY:מפקידים מזוודות בלוקרים
+LOCATION:Lockers Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 15 דקות: מפקידים מז
+ וודות בלוקרים. יש להתכונן ליציאה!
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-4@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270325T113000
+DTEND;TZID=Europe/Budapest:20270325T123000
+SUMMARY:בית הכנסת Rumbach וסיור ברובע היהודי
+LOCATION:Rumbach Street Synagogue Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 20 דקות: בית הכנסת R
+ umbach וסיור ברובע היהודי. יש להתכונן ליציא
+ ה!
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-5@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270325T130000
+DTEND;TZID=Europe/Budapest:20270325T141500
+SUMMARY:צהריים ב-Frici Papa
+LOCATION:Frici Papa Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 20 דקות: צהריים ב-Fri
+ ci Papa. יש להתכונן ליציאה!
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-6@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270325T141500
+DTEND;TZID=Europe/Budapest:20270325T153000
+SUMMARY:בזיליקת סנט איסטוון + תצפית הכיפה
+LOCATION:St. Stephen's Basilica Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 20 דקות: בזיליקת סנ
+ ט איסטוון + תצפית הכיפה. יש להתכונן ליציא
+ ה!
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-7@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270325T151500
+DTEND;TZID=Europe/Budapest:20270325T154500
+SUMMARY:אוספים מזוודות וצ'ק-אין
+LOCATION:Szentkirályi utca 6\, Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 20 דקות: אוספים מזו
+ ודות וצ'ק-אין. יש להתכונן ליציאה!
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-8@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270325T193000
+DTEND;TZID=Europe/Budapest:20270325T210000
+SUMMARY:ארוחת ערב ב-Mazel Tov
+LOCATION:Mazel Tov Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 30 דקות: ארוחת ערב 
+ ב-Mazel Tov. יש להתכונן ליציאה!
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-9@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270325T213000
+DTEND;TZID=Europe/Budapest:20270326T000000
+SUMMARY:Szimpla Kert
+LOCATION:Szimpla Kert Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 15 דקות: Szimpla Kert. יש 
+ להתכונן ליציאה!
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-10@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270326T092000
+DTEND;TZID=Europe/Budapest:20270326T095000
+SUMMARY:מטרו M2 ל-Kossuth Lajos tér
+LOCATION:Astoria Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 30 דקות: מטרו M2 ל-Koss
+ uth Lajos tér. יש להתכונן ליציאה!
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-11@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270326T100000
+DTEND;TZID=Europe/Budapest:20270326T110000
+SUMMARY:סיור בפרלמנט (להגיע 20 דק' לפני!)
+LOCATION:Hungarian Parliament Building
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד שעה: סיור בפרלמנט 
+ (להגיע 20 דק' לפני!). יש להתכונן ליציאה!
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-12@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270326T113000
+DTEND;TZID=Europe/Budapest:20270326T121500
+SUMMARY:גשר השלשלאות ועלייה לגבעת הטירה
+LOCATION:Széchenyi Chain Bridge
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 15 דקות: גשר השלשלא
+ ות ועלייה לגבעת הטירה. יש להתכונן ליציאה!
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-13@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270326T121500
+DTEND;TZID=Europe/Budapest:20270326T131500
+SUMMARY:מצודת הדייגים וכנסיית מתיאש
+LOCATION:Fisherman's Bastion
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 10 דקות: מצודת הדיי
+ גים וכנסיית מתיאש. יש להתכונן ליציאה!
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-14@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270326T143000
+DTEND;TZID=Europe/Budapest:20270326T153000
+SUMMARY:סיור בבית החולים בסלע
+LOCATION:Hospital in the Rock Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 30 דקות: סיור בבית 
+ החולים בסלע. יש להתכונן ליציאה!
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-15@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270326T190000
+DTEND;TZID=Europe/Budapest:20270326T203000
+SUMMARY:ארוחת ערב הונגרית
+LOCATION:Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 30 דקות: ארוחת ערב 
+ הונגרית. יש להתכונן ליציאה!
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-16@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270326T203000
+DTEND;TZID=Europe/Budapest:20270326T213000
+SUMMARY:שייט לילי על הדנובה
+LOCATION:Vigadó tér Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 45 דקות: שייט לילי 
+ על הדנובה. יש להתכונן ליציאה!
+TRIGGER:-PT45M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-17@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270326T220000
+DTEND;TZID=Europe/Budapest:20270327T010000
+SUMMARY:Instant-Fogas
+LOCATION:Instant-Fogas Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 15 דקות: Instant-Fogas. יש
+  להתכונן ליציאה!
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-18@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270327T090000
+DTEND;TZID=Europe/Budapest:20270327T103000
+SUMMARY:השוק הגדול – לאנגוש לארוחת בוקר
+LOCATION:Great Market Hall Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 30 דקות: השוק הגדול
+  – לאנגוש לארוחת בוקר. יש להתכונן ליציאה!
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-19@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270327T103000
+DTEND;TZID=Europe/Budapest:20270327T113000
+SUMMARY:רחוב Váci וכיכר Vörösmarty (אופציה: שופינג)
+LOCATION:Váci utca Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 10 דקות: רחוב Váci וכ
+ יכר Vörösmarty (אופציה: שופינג). יש להתכונן לי
+ ציאה!
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-20@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270327T113000
+DTEND;TZID=Europe/Budapest:20270327T130000
+SUMMARY:מטרו M1 לכיכר הגיבורים והפארק העירוני
+LOCATION:Vörösmarty tér metro
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 15 דקות: מטרו M1 לכי
+ כר הגיבורים והפארק העירוני. יש להתכונן ל
+ יציאה!
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-21@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270327T143000
+DTEND;TZID=Europe/Budapest:20270327T161500
+SUMMARY:בית הטרור (קופה במזומן/אשראי\, נסגרת 17
+ :30)
+LOCATION:House of Terror Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 30 דקות: בית הטרור (
+ קופה במזומן/אשראי\, נסגרת 17:30). יש להתכונן 
+ ליציאה!
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-22@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270327T173000
+DTEND;TZID=Europe/Budapest:20270327T190000
+SUMMARY:שקיעה מגבעת גלרט 🌅
+LOCATION:Liberty Statue Gellért Hill
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 30 דקות: שקיעה מגבע
+ ת גלרט 🌅. יש להתכונן ליציאה!
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-23@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270327T201500
+DTEND;TZID=Europe/Budapest:20270327T211500
+SUMMARY:ארוחת ערב ב-Karaván
+LOCATION:Karavan Street Food Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 20 דקות: ארוחת ערב 
+ ב-Karaván. יש להתכונן ליציאה!
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-24@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270327T213000
+DTEND;TZID=Europe/Budapest:20270328T013000
+SUMMARY:הלילה הגדול – Gozsdu והסביבה (השעון קופ
+ ץ ב-02:00!)
+LOCATION:Gozsdu Udvar Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 15 דקות: הלילה הגדו
+ ל – Gozsdu והסביבה (השעון קופץ ב-02:00!). יש להת
+ כונן ליציאה!
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-25@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270328T093000
+DTEND;TZID=Europe/Budapest:20270328T100000
+SUMMARY:צ'ק-אאוט ומזוודות ללוקרים
+LOCATION:Szentkirályi utca 6\, Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד שעה: צ'ק-אאוט ומזו
+ ודות ללוקרים. יש להתכונן ליציאה!
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-26@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270328T100000
+DTEND;TZID=Europe/Budapest:20270328T110000
+SUMMARY:בראנץ' בשוק האיכרים של Szimpla
+LOCATION:Szimpla Kert Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 10 דקות: בראנץ' בשו
+ ק האיכרים של Szimpla. יש להתכונן ליציאה!
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-27@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270328T110000
+DTEND;TZID=Europe/Budapest:20270328T123000
+SUMMARY:בית הכנסת הגדול Dohány (בלי מכנסיים קצר
+ ים)
+LOCATION:Dohány Street Synagogue
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 20 דקות: בית הכנסת 
+ הגדול Dohány (בלי מכנסיים קצרים). יש להתכונן
+  ליציאה!
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-28@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270328T130000
+DTEND;TZID=Europe/Budapest:20270328T140000
+SUMMARY:חדר בריחה
+LOCATION:Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 30 דקות: חדר בריחה. 
+ יש להתכונן ליציאה!
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-29@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270328T143000
+DTEND;TZID=Europe/Budapest:20270328T163000
+SUMMARY:האי מרגיט
+LOCATION:Margaret Island Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 20 דקות: האי מרגיט. 
+ יש להתכונן ליציאה!
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-30@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270328T163000
+DTEND;TZID=Europe/Budapest:20270328T173000
+SUMMARY:קפה ב-New York Café
+LOCATION:New York Café Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 15 דקות: קפה ב-New York 
+ Café. יש להתכונן ליציאה!
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-31@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270328T174500
+DTEND;TZID=Europe/Budapest:20270328T190000
+SUMMARY:ארוחת פרידה ב-Menza
+LOCATION:Menza Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 20 דקות: ארוחת פריד
+ ה ב-Menza. יש להתכונן ליציאה!
+TRIGGER:-PT20M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-32@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270328T191500
+DTEND;TZID=Europe/Budapest:20270328T193000
+SUMMARY:אוספים מזוודות מהלוקרים
+LOCATION:Lockers Budapest
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 15 דקות: אוספים מזו
+ ודות מהלוקרים. יש להתכונן ליציאה!
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-33@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270328T193000
+DTEND;TZID=Europe/Budapest:20270328T201500
+SUMMARY:Bolt לשדה התעופה
+LOCATION:Budapest Airport Terminal 2
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 15 דקות: Bolt לשדה הת
+ עופה. יש להתכונן ליציאה!
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:bud2027-34@balulu-lior.github.io
+DTSTAMP:20261212T070306Z
+DTSTART;TZID=Europe/Budapest:20270328T231500
+DTEND;TZID=Europe/Budapest:20270329T022500
+SUMMARY:טיסה LY2368 הביתה
+LOCATION:Budapest Airport Terminal 2
+DESCRIPTION:המסלול המלא: https://balulu-lior.github.io/budapest/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏰ שימו לב – בעוד 3 שעות: טיסה LY2368 הב
+ יתה. יש להתכונן ליציאה!
+TRIGGER:-PT180M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

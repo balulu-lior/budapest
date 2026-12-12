@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הקופה · בודפשט</title>
+<meta name="claude:search" content="Shared trip kitty and expense splitter for three friends, in Hebrew, right to left. Record deposits into a common pot, expenses paid from the pot or by one person, direct debts and repayments in euros, forints or shekels; it shows the pot's cash, each person's balance and the fewest payments to settle up. Similar to Splitwise or a group expense tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="בודפשט">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f4c5c">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: מעשי, ברור, בלי ויכוחים על כסף
+   IDEA: קופסת קופה עם קבלות — יתרה גדולה למעלה, קבלות מתחת
+   PICTURE: מספר הקופה הגדול על רקע טורקיז-דנובה, שלושה כרטיסי חברים
+   COLOUR and TYPE: כמו דף הטיול — טורקיז, צהוב חשמלית, ירוק/אדום ליתרות; Secular One + Assistant
+   LAYOUT: עמודה אחת, טופס הוספה, יתרות, סגירת חשבון, רשימת תנועות */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0d1517);--ink:light-dark(#14211f,#eef2ef);--mute:light-dark(#566461,#9fb0ab);--card:light-dark(#fff,#152224);--line:light-dark(#e2e4dc,#24363a);--river:#0f4c5c;--river2:#0a3642;--tram:#f6c018;--pap:#d1462f;--ok:#2f8f5b;--bad:#c8442f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:26px;margin-bottom:12px}
+.wrap{max-width:760px;margin:0 auto}.band{padding:clamp(22px,4vw,44px) max(5vw,16px)}
+button,input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(180deg,#071f27,var(--river));color:#fff}
+.back{color:#cfe3e2;text-decoration:none;font-weight:700;font-size:15px;display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.top h1{font-size:clamp(34px,7vw,52px);margin:4px 0 2px}
+.pot{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px}
+.pot b{font-family:"Secular One";font-size:clamp(52px,13vw,84px);line-height:1;color:var(--tram)}
+.pot span{color:#cfe3e2;font-size:16px}
+.potsub{color:#cfe3e2;font-size:15px;margin:6px 0 0}
+</style>
+<header class="top band"><div class="wrap">
+ <a class="back" href="index.html">→ חזרה למסלול</a>
+ <h1>הקופה שלנו</h1>
+ <div class="pot"><b id="potv">€0</b><span>מזומן בקופה עכשיו</span></div>
+ <p class="potsub" id="potsub">עדיין אין תנועות. מתחילים בהפקדה.</p>
+ <div class="sync"><span id="sync">⚪ טוען…</span><button id="share" hidden>🔗 העתקת לינק לקבוצה</button></div>
+ <p class="potsub" id="mig" hidden>יש בטלפון הזה תנועות ששמרת לפני החיבור לענן. <button id="migb">להעביר אותן לקופה המשותפת</button></p>
+</div></header>
+<style>.sync{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.sync span{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}.sync button,#migb{min-height:40px;border:0;border-radius:999px;padding:6px 14px;background:#fff;color:#14211f;font-weight:800;cursor:pointer}</style>
+
+<style>
+.add{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.types button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:8px 4px;font-weight:800;font-size:14px;line-height:1.2;cursor:pointer;min-height:56px}
+.types button small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.types button[aria-pressed=true]{background:var(--river);border-color:var(--river);color:#fff}.types button[aria-pressed=true] small{color:#cfe3e2}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px}
+.f label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.f input,.f select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:16px}
+.amt{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px}
+.who{display:flex;gap:6px;flex-wrap:wrap}
+.who label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:40px;font-weight:700}
+.who input{width:18px;height:18px;accent-color:var(--river)}
+.hint{font-size:14px;color:var(--mute);margin:2px 0 10px}
+.go{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--tram);color:#14211f;font-weight:800;font-size:18px;cursor:pointer}
+.go:focus-visible,.types button:focus-visible{outline:3px solid var(--river);outline-offset:2px}
+.err{color:var(--bad);font-weight:700;font-size:14.5px;min-height:20px;margin:6px 0 0}
+@media(max-width:520px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap">
+ <h2>הוספת תנועה</h2>
+ <div class="add">
+  <div class="types" id="types">
+   <button data-t="dep" aria-pressed="true">💶 הפקדה<small>שם כסף בקופה</small></button>
+   <button data-t="pot" aria-pressed="false">🧾 מהקופה<small>שולם מהקופה</small></button>
+   <button data-t="paid" aria-pressed="false">💳 שילם לבד<small>מישהו שילם לכולם</small></button>
+   <button data-t="debt" aria-pressed="false">🤝 חוב / החזר<small>בין שניים</small></button>
+  </div>
+  <div class="row">
+   <div class="f"><label for="desc">על מה?</label><input id="desc" placeholder="למשל: שייט, ארוחה ב-Menza"></div>
+   <div class="f"><label for="amt">סכום</label><div class="amt"><input id="amt" inputmode="decimal" placeholder="0"><select id="cur" aria-label="מטבע"><option value="EUR">€ יורו</option><option value="HUF">Ft פורינט</option><option value="ILS">₪ שקל</option></select></div></div>
+  </div>
+  <div class="row" id="r2">
+   <div class="f" id="fa"><label for="pa" id="la">מי הפקיד?</label><select id="pa"></select></div>
+   <div class="f" id="fb"><label for="pb" id="lb">למי?</label><select id="pb"></select></div>
+  </div>
+  <div id="split"><div class="f"><label>מתחלק בין:</label><div class="who" id="who"></div></div></div>
+  <p class="hint" id="hint"></p>
+  <button class="go" id="go">הוספה</button>
+  <p class="err" id="err" role="status"></p>
+ </div>
+</div></section>
+
+<style>
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.p h3{margin:0 0 6px;font-size:20px;font-family:"Secular One";font-weight:400}
+.p dl{margin:0;display:grid;grid-template-columns:auto auto;gap:2px 10px;font-size:14.5px}
+.p dt{color:var(--mute)}.p dd{margin:0;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bal{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-weight:800;font-size:18px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.settle{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.settle li{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--tram);border-radius:12px;padding:12px 14px;font-size:16.5px}
+.settle b{white-space:nowrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.ok{color:var(--ok);font-weight:700;font-size:14.5px;min-height:20px;margin:6px 0 0}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>מי עומד איפה</h2>
+ <div class="people" id="people"></div>
+ <h2 style="margin-top:26px">איך סוגרים חשבון</h2>
+ <ul class="settle" id="settle"></ul>
+ <div class="tools"><button id="copy">📋 העתקת סיכום לוואטסאפ</button></div>
+ <p class="ok" id="okmsg" role="status"></p>
+</div></section>
+
+<style>
+.tx{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tx li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tx .ic{font-size:20px}
+.tx .d b{display:block}.tx .d span{font-size:13.5px;color:var(--mute)}
+.tx .m{font-weight:800;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}.tx .m small{display:block;font-weight:600;color:var(--mute);font-size:12.5px}
+.tx button{border:0;background:transparent;color:var(--mute);font-size:18px;width:40px;height:40px;border-radius:10px;cursor:pointer}
+.tx button:hover{background:var(--line)}
+.empty{color:var(--mute);text-align:center;padding:18px;border:1px dashed var(--line);border-radius:12px}
+details.set{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.set summary{font-weight:800;cursor:pointer;min-height:32px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:13px/1.4 monospace;padding:8px;direction:ltr}
+.undo{position:fixed;bottom:16px;inset-inline:16px;max-width:420px;margin:0 auto;background:#14211f;color:#fff;border-radius:12px;padding:10px 14px;display:none;justify-content:space-between;align-items:center;gap:10px;z-index:5}
+.undo button{background:var(--tram);color:#14211f;border:0;border-radius:8px;padding:8px 14px;font-weight:800;min-height:40px;cursor:pointer}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>כל התנועות</h2>
+ <ul class="tx" id="tx"></ul>
+ <details class="set"><summary>⚙️ שמות, שערים וגיבוי</summary>
+  <div class="grid3">
+   <div class="f"><label for="n0">חבר 1</label><input id="n0"></div>
+   <div class="f"><label for="n1">חבר 2</label><input id="n1"></div>
+   <div class="f"><label for="n2">חבר 3</label><input id="n2"></div>
+   <div class="f"><label for="rh">1 € = כמה Ft</label><input id="rh" inputmode="decimal"></div>
+   <div class="f"><label for="ri">1 € = כמה ₪</label><input id="ri" inputmode="decimal"></div>
+  </div>
+  <p class="hint">הכול מחושב ביורו. שערי ברירת המחדל הם שערי אמצע מדצמבר 2026, וכדאי לעדכן אותם לפני הטיסה. כל תנועה נשמרת עם השער שהיה בזמן שהוזנה.</p>
+  <p class="hint">הקופה משותפת דרך הענן: כל מי שפותח את הלינק מהקבוצה רואה אותה ומעדכן אותה בזמן אמת, וגם בלי קליטה השינויים נשמרים ומסתנכרנים כשהקליטה חוזרת. הגיבוי כאן הוא רק ליתר ביטחון.</p>
+  <textarea id="bk" aria-label="גיבוי"></textarea>
+  <div class="tools"><button id="bkc">📋 העתקת גיבוי</button><button id="bki">⬆️ טעינה מהגיבוי שהודבק</button><button id="clr" style="color:var(--bad)">🗑️ איפוס הקופה</button></div>
+  <p class="ok" id="bkmsg" role="status"></p>
+ </details>
+</div></section>
+<style>
+.pop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:30;opacity:0;transition:opacity .2s}
+.pop.on{opacity:1}
+.pop .card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px 30px;text-align:center;box-shadow:0 18px 50px #0004;transform:scale(.85);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.pop.on .card{transform:scale(1)}
+.pop svg{width:84px;height:84px;display:block;margin:0 auto 8px}
+.pop circle{fill:none;stroke:var(--ok);stroke-width:5;stroke-dasharray:240;stroke-dashoffset:240}
+.pop path{fill:none;stroke:var(--ok);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.pop.on circle{animation:dr .45s ease-out forwards}
+.pop.on path{animation:dr .3s .35s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pop b{display:block;font-family:"Secular One";font-weight:400;font-size:22px}
+.pop span{color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){.pop circle,.pop path{stroke-dashoffset:0}}
+</style>
+<div class="pop" id="pop" aria-live="polite"><div class="card"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M25 43 L37 55 L60 31"/></svg><b id="popt">נוסף!</b><span id="pops"></span></div></div>
+<div class="undo" id="undo" role="status"><span id="undotx">נמחק</span><button id="undob">ביטול</button></div>
+
+<script>
+{
+const FB={apiKey:"AIzaSyCCswlhBdFNPzCcOyrnHD2ndksR3ghJWgM",authDomain:"budapest-kupa.firebaseapp.com",projectId:"budapest-kupa",storageBucket:"budapest-kupa.firebasestorage.app",messagingSenderId:"811342967842",appId:"1:811342967842:web:e7a18b2dee1e73ea38067b"};
+const V='10.12.2',G='https://www.gstatic.com/firebasejs/'+V+'/';
+const KEY='bud-kupa-v1',RK='bud-kupa-room';
+const $=id=>document.getElementById(id);
+const DEF={names:['ליאור','שלומי','ארז'],rates:{HUF:352,ILS:3.45},tx:[]};
+let S=JSON.parse(JSON.stringify(DEF)),LOCAL=null;
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.tx)){LOCAL=v;S=Object.assign(S,v)}}catch(e){}
+let room=(location.hash||'').replace('#','');
+try{if(room.length>=20)localStorage.setItem(RK,room);else room=localStorage.getItem(RK)||''}catch(e){}
+if(room.length<20)room='';
+let C=null; // cloud api
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>parseFloat(String(v).replace(/,/g,'').replace(/[^\d.\-]/g,''))||0;
+const eur=n=>'€'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:Math.abs(n)%1?2:0,maximumFractionDigits:2});
+const orig=t=>t.cur==='EUR'?'':(t.cur==='HUF'?Math.round(t.amt).toLocaleString('en-US')+' Ft':'₪'+t.amt);
+const toE=(a,c)=>c==='EUR'?a:a/S.rates[c];
+const setSync=(t)=>{$('sync').textContent=t};
+let type='dep';
+
+/* data ops: cloud when connected, else local */
+const OP={
+ add(t){if(C)return C.upd({tx:C.au(t)});S.tx.push(t);saveLocal();render()},
+ del(t){if(C)return C.upd({tx:C.ar(t)});S.tx=S.tx.filter(x=>x.id!==t.id);saveLocal();render()},
+ meta(o){if(C)return C.upd(o);Object.assign(S,o);saveLocal();render()},
+ all(o){if(C)return C.set(o);S=Object.assign(S,o);saveLocal();render()}
+};
+
+const TY={
+ dep:{a:'מי הפקיד?',b:null,split:false,hint:'כסף שנכנס לקופה המשותפת. הוא נחשב לזכותו של מי שהפקיד.'},
+ pot:{a:null,b:null,split:true,hint:'הוצאה ששולמה מהקופה. היא מתחלקת בין מי שמסומן. מזכרת של אחד? מסמנים רק אותו.'},
+ paid:{a:'מי שילם?',b:null,split:true,hint:'מישהו שילם מהכיס שלו בשביל כמה מכם. כל אחד מהמסומנים חייב לו את חלקו.'},
+ debt:{a:'מי חייב?',b:'למי?',split:false,hint:'חוב ישיר, למשל "ליאור חייב לשלומי 30 €". כדי לרשום החזר, בוחרים את הכיוון ההפוך: מי שקיבל את ההחזר הוא "חייב" למי שהחזיר.'}
+};
+function fillSel(){
+ const o=S.names.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join('');
+ const a=$('pa').value,b=$('pb').value;
+ $('pa').innerHTML=o;$('pb').innerHTML=o;$('pa').value=a||'0';$('pb').value=b||'1';
+ const chk=[...$('who').querySelectorAll('input')].map(x=>x.checked);
+ $('who').innerHTML=S.names.map((n,i)=>'<label><input type="checkbox" value="'+i+'"'+(chk.length?(chk[i]?' checked':''):' checked')+'>'+esc(n)+'</label>').join('');
+}
+function setType(t){
+ type=t;const y=TY[t];
+ [...$('types').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+ $('fa').style.display=y.a?'':'none';$('la').textContent=y.a||'';
+ $('fb').style.display=y.b?'':'none';$('lb').textContent=y.b||'';
+ $('r2').style.display=(y.a||y.b)?'':'none';
+ $('split').style.display=y.split?'':'none';
+ $('hint').textContent=y.hint;$('err').textContent='';
+}
+$('types').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setType(b.dataset.t)});
+
+$('go').addEventListener('click',()=>{
+ const amt=num($('amt').value),cur=$('cur').value,desc=$('desc').value.trim();
+ if(amt<=0){$('err').textContent='צריך להזין סכום.';return}
+ const t={id:Date.now()+''+Math.random().toString(36).slice(2,6),type,amt,cur,e:toE(amt,cur),desc,ts:Date.now()};
+ if(TY[type].a)t.a=+$('pa').value;
+ if(type==='debt'){t.b=+$('pb').value;if(t.a===t.b){$('err').textContent='צריך לבחור שני אנשים שונים.';return}}
+ if(TY[type].split){t.w=[...$('who').querySelectorAll('input:checked')].map(x=>+x.value);if(!t.w.length){$('err').textContent='צריך לסמן לפחות אדם אחד.';return}}
+ OP.add(t);showPop(t);
+ $('amt').value='';$('desc').value='';$('err').textContent='';$('amt').focus();
+});
+
+let pt=0;
+function showPop(t){
+ const N=S.names,T={dep:'נוסף לקופה!',pot:'ההוצאה נרשמה!',paid:'התשלום נרשם!',debt:'החוב נרשם!'};
+ $('popt').textContent=T[t.type];
+ $('pops').textContent=eur(t.e)+(orig(t)?' ('+orig(t)+')':'')+(t.type==='dep'?' · '+N[t.a]:t.desc?' · '+t.desc:'');
+ const p=$('pop');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');
+ clearTimeout(pt);pt=setTimeout(()=>p.classList.remove('on'),2000);
+}
+function calc(){
+ const P=S.names.map(()=>({dep:0,paid:0,share:0,owe:0,due:0}));let pot=0,spent=0;
+ S.tx.forEach(t=>{
+  if(t.type==='dep'){P[t.a].dep+=t.e;pot+=t.e}
+  if(t.type==='pot'){pot-=t.e;spent+=t.e;t.w.forEach(i=>P[i].share+=t.e/t.w.length)}
+  if(t.type==='paid'){P[t.a].paid+=t.e;spent+=t.e;t.w.forEach(i=>P[i].share+=t.e/t.w.length)}
+  if(t.type==='debt'){P[t.a].owe+=t.e;P[t.b].due+=t.e}
+ });
+ P.forEach(p=>p.net=p.dep+p.paid+p.due-p.share-p.owe);
+ return {P,pot,spent};
+}
+function settle(P,pot){
+ const L=P.map((p,i)=>({k:S.names[i],v:p.net}));
+ if(Math.abs(pot)>0.005)L.push({k:'הקופה',v:-pot});
+ const cr=L.filter(x=>x.v>0.005).map(x=>({...x})).sort((a,b)=>b.v-a.v),db=L.filter(x=>x.v<-0.005).map(x=>({...x,v:-x.v})).sort((a,b)=>b.v-a.v);
+ const out=[];let i=0,j=0;
+ while(i<db.length&&j<cr.length){const m=Math.min(db[i].v,cr[j].v);out.push([db[i].k,cr[j].k,m]);db[i].v-=m;cr[j].v-=m;if(db[i].v<0.005)i++;if(cr[j].v<0.005)j++}
+ return out;
+}
+const IC={dep:'💶',pot:'🧾',paid:'💳',debt:'🤝'};
+function line(t){
+ const N=S.names,w=t.w?(t.w.length===N.length?'כולם':t.w.map(i=>N[i]).join(', ')):'';
+ if(t.type==='dep')return [esc(N[t.a])+' הפקיד לקופה',''];
+ if(t.type==='pot')return ['מהקופה','מתחלק: '+esc(w)];
+ if(t.type==='paid')return [esc(N[t.a])+' שילם','מתחלק: '+esc(w)];
+ return [esc(N[t.a])+' חייב ל'+esc(N[t.b]),''];
+}
+function render(){
+ const {P,pot,spent}=calc();
+ $('potv').textContent=eur(pot);
+ $('potsub').textContent=S.tx.length?('סה"כ הוצאות קבוצתיות: '+eur(spent)+(spent?' · כ-'+eur(spent/S.names.length)+' לאדם':'')):'עדיין אין תנועות. מתחילים בהפקדה.';
+ $('people').innerHTML=P.map((p,i)=>'<div class="p"><h3>'+esc(S.names[i])+'</h3><dl><dt>הפקיד לקופה</dt><dd>'+eur(p.dep)+'</dd><dt>שילם מהכיס</dt><dd>'+eur(p.paid)+'</dd><dt>החלק שלו בהוצאות</dt><dd>'+eur(p.share)+'</dd>'+(p.owe||p.due?'<dt>חובות ישירים</dt><dd>'+eur(p.due-p.owe)+'</dd>':'')+'</dl><div class="bal '+(p.net>0.005?'pos':p.net<-0.005?'neg':'')+'">'+(p.net>0.005?'מגיע לו '+eur(p.net):p.net<-0.005?'חייב '+eur(-p.net):'מאוזן ✓')+'</div></div>').join('');
+ const s=settle(P,pot);
+ $('settle').innerHTML=s.length?s.map(x=>'<li>'+(x[0]==='הקופה'?'💶 <b>הקופה</b> מחזירה ל<b>'+esc(x[1])+'</b>':'<b>'+esc(x[0])+'</b> מעביר ל'+(x[1]==='הקופה'?'<b>קופה</b>':'<b>'+esc(x[1])+'</b>'))+' · <b>'+eur(x[2])+'</b> <span style="color:var(--mute)">(≈₪'+Math.round(x[2]*S.rates.ILS)+')</span></li>').join(''):'<li>הכול מאוזן, אין חובות 🎉</li>';
+ const list=[...S.tx].sort((a,b)=>b.ts-a.ts);
+ $('tx').innerHTML=list.length?list.map(t=>{const[a,b]=line(t);const d=new Date(t.ts);return '<li><span class="ic">'+IC[t.type]+'</span><div class="d"><b>'+(t.desc?esc(t.desc)+' · ':'')+a+'</b><span>'+(b?b+' · ':'')+d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+'</span></div><div class="m">'+eur(t.e)+(orig(t)?'<small>'+orig(t)+'</small>':'')+'</div><button data-del="'+esc(t.id)+'" aria-label="מחיקה">🗑️</button></li>'}).join(''):'<li class="empty">אין עדיין תנועות</li>';
+ if(document.activeElement!==$('bk'))$('bk').value=JSON.stringify({names:S.names,rates:S.rates,tx:S.tx});
+ [0,1,2].forEach(i=>{if(document.activeElement!==$('n'+i))$('n'+i).value=S.names[i]});
+ if(document.activeElement!==$('rh'))$('rh').value=S.rates.HUF;if(document.activeElement!==$('ri'))$('ri').value=S.rates.ILS;
+}
+let last=null,ut=0;
+$('tx').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const t=S.tx.find(x=>x.id===b.dataset.del);if(!t)return;last=t;OP.del(t);$('undo').style.display='flex';clearTimeout(ut);ut=setTimeout(()=>$('undo').style.display='none',6000)});
+$('undob').addEventListener('click',()=>{if(last){OP.add(last);last=null}$('undo').style.display='none'});
+
+function summary(){
+ const {P,pot,spent}=calc(),s=settle(P,pot);
+ return '💶 הקופה – בודפשט\nבקופה עכשיו: '+eur(pot)+'\nהוצאות קבוצתיות: '+eur(spent)+'\n\n'+P.map((p,i)=>S.names[i]+': '+(p.net>0.005?'מגיע לו '+eur(p.net):p.net<-0.005?'חייב '+eur(-p.net):'מאוזן')).join('\n')+'\n\nסגירת חשבון:\n'+(s.length?s.map(x=>'• '+x[0]+(x[0]==='הקופה'?' מחזירה ל':' מעביר ל')+x[1]+' '+eur(x[2])).join('\n'):'• הכול מאוזן');
+}
+async function copy(txt,el,ok){try{await navigator.clipboard.writeText(txt);el.textContent=ok}catch(e){$('bk').value=txt;$('bk').closest('details').open=true;$('bk').select();el.textContent='לא הצלחתי להעתיק אוטומטית. הטקסט מסומן בתיבה, אפשר להעתיק ידנית.'}setTimeout(()=>el.textContent='',4000)}
+$('copy').addEventListener('click',()=>copy(summary(),$('okmsg'),'הסיכום הועתק, אפשר להדביק בוואטסאפ ✓'));
+$('share').addEventListener('click',()=>copy(location.origin+location.pathname+'#'+room,$('okmsg'),'הלינק לקופה הועתק. שולחים אותו רק לקבוצה ✓'));
+$('bkc').addEventListener('click',()=>copy(JSON.stringify({names:S.names,rates:S.rates,tx:S.tx}),$('bkmsg'),'הגיבוי הועתק ✓'));
+$('bki').addEventListener('click',()=>{try{const v=JSON.parse($('bk').value);if(!Array.isArray(v.tx))throw 0;OP.all({names:v.names||S.names,rates:v.rates||S.rates,tx:v.tx});$('bkmsg').textContent='הגיבוי נטען ✓'}catch(e){$('bkmsg').textContent='הטקסט בתיבה הוא לא גיבוי תקין.'}});
+let armed=false;
+$('clr').addEventListener('click',()=>{if(!armed){armed=true;$('clr').textContent='⚠️ ללחוץ שוב כדי למחוק הכול';setTimeout(()=>{armed=false;$('clr').textContent='🗑️ איפוס הקופה'},4000);return}OP.meta({tx:[]});armed=false;$('clr').textContent='🗑️ איפוס הקופה';$('bkmsg').textContent='הקופה אופסה.'});
+[0,1,2].forEach(i=>$('n'+i).addEventListener('change',e=>{const n=[...S.names];n[i]=e.target.value.trim()||n[i];OP.meta({names:n})}));
+$('rh').addEventListener('change',e=>{const v=num(e.target.value);if(v>0)OP.meta({rates:{...S.rates,HUF:v}})});
+$('ri').addEventListener('change',e=>{const v=num(e.target.value);if(v>0)OP.meta({rates:{...S.rates,ILS:v}})});
+$('migb').addEventListener('click',()=>{if(!C||!LOCAL)return;const have=new Set(S.tx.map(t=>t.id));LOCAL.tx.filter(t=>!have.has(t.id)).forEach(t=>OP.add(t));try{localStorage.removeItem(KEY)}catch(e){}LOCAL=null;$('mig').hidden=true});
+
+fillSel();setType(type);render();
+
+/* cloud */
+if(!room){setSync('⚪ מקומי בלבד · פתחו את הקופה מהלינק שנשלח בקבוצה')}
+else{
+ setSync('🟡 מתחבר…');
+ (async()=>{try{
+  const [{initializeApp},F]=await Promise.all([import(G+'firebase-app.js'),import(G+'firebase-firestore.js')]);
+  const app=initializeApp(FB);
+  let db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache()})}catch(e){db=F.getFirestore(app)}
+  const ref=F.doc(db,'kupot',room);
+  C={upd:o=>F.updateDoc(ref,o).catch(err),set:o=>F.setDoc(ref,o).catch(err),au:t=>F.arrayUnion(t),ar:t=>F.arrayRemove(t)};
+  S.tx=[];S=JSON.parse(JSON.stringify(DEF));
+  let first=true;
+  F.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+   if(!snap.exists()){if(!snap.metadata.fromCache)F.setDoc(ref,JSON.parse(JSON.stringify(DEF))).catch(err);return}
+   const d=snap.data();S={names:d.names||DEF.names,rates:d.rates||DEF.rates,tx:d.tx||[]};
+   setSync(snap.metadata.hasPendingWrites?'🟡 שומר… (יסתנכרן כשתהיה קליטה)':snap.metadata.fromCache?'🟡 אופליין · מציג את המצב האחרון':'🟢 משותף ומסונכרן');
+   $('share').hidden=false;
+   if(first){first=false;if(LOCAL&&LOCAL.tx.length){const have=new Set(S.tx.map(t=>t.id));if(LOCAL.tx.some(t=>!have.has(t.id)))$('mig').hidden=false}}
+   fillSel();render();
+  },err);
+ }catch(e){err(e)}})();
+}
+function err(e){console.error(e);setSync('🔴 אין חיבור לענן'+(e&&e.code==='permission-denied'?' · חסרות הרשאות ב-Firestore Rules':''))}
+}
+</script>
+<script>try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}</script>
+</body>
+</html>

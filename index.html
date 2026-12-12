@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בודפשט 25–28.3.2027</title>
+<meta name="claude:search" content="Day-by-day travel itinerary page for a long weekend in Budapest for three friends, in Hebrew, right to left. It shows a countdown to the flight, a drawn map of the city with numbered stops, flight and apartment cards, and an hour-by-hour plan with prices, booking notes and map links. Includes a booking checklist and a packing list that can be ticked off. Similar to a printed travel guide or trip planner.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="בודפשט">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: חברים, אנרגטי אבל מסודר — מדריך שאפשר לסמוך עליו בשטח
+   IDEA: כרטיס חשמלית צהוב של בודפשט + מפת הדנובה
+   PICTURE: קו רקיע של הפרלמנט מעל הדנובה בלילה; מפה מצוירת עם תחנות ממוספרות
+   COLOUR and TYPE: טורקיז-דנובה עמוק, צהוב חשמלית, פפריקה כאקסנט; Secular One + Assistant
+   LAYOUT: עמודה אחת לנייד, לשוניות ימים, ציר זמן עם שעות תלויות */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#0d1517);--ink:light-dark(#14211f,#eef2ef);--mute:light-dark(#566461,#9fb0ab);
+--card:light-dark(#ffffff,#152224);--line:light-dark(#e2e4dc,#24363a);
+--river:#0f4c5c;--river2:#0a3642;--tram:#f6c018;--pap:#d1462f;--ok:#2f8f5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:14px}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,#071f27 0%,var(--river2) 55%,var(--river) 100%);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ticket{background:var(--tram);color:#14211f;font-weight:800;padding:6px 14px;border-radius:6px;font-size:14px;letter-spacing:.3px;white-space:nowrap}
+.hero h1{font-size:clamp(46px,11vw,92px);margin:18px 0 6px;color:#fff}
+.hero .sub{font-size:clamp(17px,2.6vw,21px);color:#cfe3e2;margin:0}
+.cd{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}
+.cd div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 14px;min-width:74px;text-align:center}
+.cd b{display:block;font-family:"Secular One";font-size:30px;line-height:1;color:var(--tram)}
+.cd span{font-size:13px;color:#cfe3e2}
+#cdmsg{color:#cfe3e2;font-size:15px;margin:0}
+.sky{display:block;width:100%;height:auto;margin-top:18px}
+</style>
+<header class="hero band">
+ <div class="wrap">
+  <div class="top"><span style="display:flex;gap:8px;flex-wrap:wrap"><span class="ticket">BUD · 3 חברים · 3 לילות</span><a class="ticket" href="kupa.html" style="background:#fff;text-decoration:none">💶 הקופה שלנו</a><a class="ticket" href="budapest-2027.ics" style="background:#fff;text-decoration:none">📅 התראות ליומן</a><button class="ticket" id="inst" hidden style="border:0;cursor:pointer;font:inherit;font-weight:800;font-size:14px">📲 להוסיף למסך הבית</button></span><span style="color:#cfe3e2;font-size:15px">חמישי 25.3 – ראשון 28.3.2027</span></div>
+  <h1>בודפשט</h1>
+  <p class="sub">פרלמנט, טירה, דנובה בלילה, ברי הריסות ושוק של יום ראשון. מסלול מלא, בלי מרחצאות ובלי נסיעות ארוכות.</p>
+  <div class="cd" id="cd"><div><b id="d">–</b><span>ימים</span></div><div><b id="h">–</b><span>שעות</span></div><div><b id="m">–</b><span>דקות</span></div></div>
+  <p id="cdmsg">עד ההמראה מנתב"ג</p>
+ </div>
+ <svg class="sky" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd966"/><stop offset="1" stop-color="#e8a23a"/></linearGradient>
+   <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3b47"/><stop offset="1" stop-color="#062a33"/></linearGradient>
+  </defs>
+  <circle id="moon" cx="1060" cy="60" r="26" fill="#f4efd8" opacity=".9" style="cursor:pointer;pointer-events:all"/>
+  <g fill="#09303a"><rect x="0" y="170" width="1200" height="20"/><path d="M0 170 L60 150 L120 162 L180 140 L240 160 L300 150 L340 165 L1200 165 L1200 175 L0 175Z"/></g>
+  <g fill="url(#gw)">
+   <rect x="330" y="128" width="540" height="44"/>
+   <rect x="520" y="100" width="160" height="30"/>
+   <path d="M560 100 Q600 40 640 100Z"/><rect x="596" y="22" width="8" height="30"/><path d="M600 6 L606 24 L594 24Z"/>
+   <g id="tw"><rect x="350" y="104" width="14" height="26"/><path d="M350 104 L357 88 L364 104Z"/></g>
+   <use href="#tw" x="40"/><use href="#tw" x="80"/><use href="#tw" x="120"/><use href="#tw" x="380"/><use href="#tw" x="420"/><use href="#tw" x="460"/><use href="#tw" x="500"/>
+   <rect x="470" y="92" width="18" height="38"/><path d="M470 92 L479 66 L488 92Z"/><rect x="712" y="92" width="18" height="38"/><path d="M712 92 L721 66 L730 92Z"/>
+  </g>
+  <g fill="#7a5a1f" opacity=".55"><rect x="340" y="140" width="520" height="3"/><rect x="340" y="154" width="520" height="2"/></g>
+  <rect x="0" y="172" width="1200" height="88" fill="url(#riv)"/>
+  <g fill="#ffd966" opacity=".45"><rect x="360" y="186" width="480" height="3" rx="1.5"/><rect x="400" y="200" width="400" height="2" rx="1"/><rect x="450" y="214" width="300" height="2" rx="1"/><rect x="520" y="228" width="160" height="2" rx="1"/></g>
+ </svg>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:860px;margin:0 auto}
+.nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.nowbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--river);color:#fff;padding:8px max(5vw,16px);font-size:15px;line-height:1.35}
+.nowbar[hidden]{display:none}.nowbar button{all:unset;cursor:pointer;flex:1 1 220px}
+.nowbar button:focus-visible{outline:2px solid var(--tram)}
+.nowbar b{color:var(--tram)}
+.nowbar a{background:var(--tram);color:#14211f;text-decoration:none;font-weight:800;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.nowbar small{flex-basis:100%;opacity:.7;font-size:12px}
+.st.now .box{outline:3px solid var(--tram);outline-offset:2px}
+.st.now time::after{content:"עכשיו";display:block;font:800 11px Assistant;color:#14211f;background:var(--tram);border-radius:6px;padding:1px 4px;margin-top:4px;text-align:center}
+.nav a:hover{border-color:var(--river)}
+</style>
+<nav class="nav"><div class="nowbar" id="nowbar" hidden></div><div class="scroll">
+ <a href="kupa.html" style="background:var(--tram);color:#14211f;border-color:var(--tram)">💶 קופה</a><a href="#cal">📅 התראות</a><a href="#map">מפה</a><a href="#basics">טיסות ודירה</a><a href="#alerts">חשוב לדעת</a><a href="#money">כסף</a><a href="#days">המסלול</a><a href="#book">להזמין מראש</a><a href="#pack">מה לארוז</a>
+</div></nav>
+
+<style>
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#mapsvg{display:block;width:100%;height:auto}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px;padding:14px 16px;font-size:14.5px;margin:0;list-style:none;border-top:1px solid var(--line)}
+.legend li{display:flex;gap:8px;align-items:center}
+.pin{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+.d1{background:#0f7a8a}.d2{background:var(--pap)}.d3{background:#b9860b}.d4{background:#5b4bb5}.home{background:#14211f}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+</style>
+<section class="band" id="map"><div class="wrap">
+ <h2>הכול בטווח הליכה</h2>
+ <p style="margin:0 0 14px;color:var(--mute)">כל התחנות במסלול על מפה אחת. הצבע מסמן את היום, והמספר את הסדר.</p>
+ <div class="mapbox">
+  <svg id="mapsvg" viewBox="0 0 600 640" role="img" aria-label="מפה מצוירת של מרכז בודפשט עם תחנות המסלול"></svg>
+  <ul class="legend" id="legend"></ul>
+ </div>
+ <p class="note">המפה סכמטית ולא בקנה מידה מדויק. ⌂ מסמן את הדירה ב-Szentkirályi utca 6.</p>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{font-size:21px;margin-bottom:8px}
+.flight{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+.flight b{font-family:"Secular One";font-size:28px;line-height:1}
+.flight small{display:block;color:var(--mute);font-size:13.5px}
+.arrow{color:var(--pap);font-size:22px}
+.kv{margin:0;padding:0;list-style:none;font-size:15.5px}.kv li{padding:5px 0;border-bottom:1px dashed var(--line)}.kv li:last-child{border:0}
+.tag{display:inline-block;background:var(--tram);color:#14211f;font-weight:800;font-size:13px;border-radius:6px;padding:2px 8px}
+</style>
+<section class="band" id="basics" style="padding-top:0"><div class="wrap">
+ <h2>טיסות ודירה</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>הלוך · LY2365</h3>
+   <div class="flight"><div><b>06:00</b><small>תל אביב · חמישי 25.3</small></div><span class="arrow">←</span><div><b>08:35</b><small>בודפשט (שעון מקומי)</small></div></div>
+   <p class="note" style="margin-top:6px">להיות בנתב"ג ב-03:00. אז לישון מוקדם בלילה שלפני, כי היום הראשון ארוך.</p>
+  </div>
+  <div class="card">
+   <h3>חזור · LY2368</h3>
+   <div class="flight"><div><b>23:15</b><small>בודפשט · ראשון 28.3</small></div><span class="arrow">←</span><div><b>03:25</b><small>תל אביב · שני 29.3</small></div></div>
+   <p class="note" style="margin-top:6px">מספר ההזמנה באפליקציה ובמייל של אל על. להיות בשדה ב-20:15, שלוש שעות לפני הטיסה.</p>
+  </div>
+  <div class="card">
+   <h3>הסוויטה · St Royal</h3>
+   <ul class="kv">
+    <li><b>Szentkirályi utca 6, 1088</b> · רובע 8, 5 דקות מ-Astoria</li>
+    <li>3 חדרי שינה · 3 חדרי רחצה</li>
+    <li>⭐ 4.89 (239 ביקורות) · 1,725 ₪ לשלושה</li>
+    <li>כ-10 דקות הליכה ל-Szimpla ול-Instant</li>
+   </ul>
+   <p class="note"><a href="https://www.google.com/maps/search/?api=1&query=Szentkir%C3%A1lyi+utca+6+Budapest+1088">📍 Google Maps</a> · <a href="https://waze.com/ul?q=Szentkir%C3%A1lyi%20utca%206%20Budapest&navigate=yes">Waze</a> · <a href="https://he.airbnb.com/rooms/785304734262064077">דף הדירה ב-Airbnb</a> · <b>צ'ק-אין מ-15:00</b>. המארחות יעדכנו ביום ההגעה אם הדירה מוכנה מוקדם יותר. אין שמירת מזוודות בדירה, אז משתמשים בלוקרים קרובים. הוראות הכניסה נשלחות רק אחרי רישום אורחים באפליקציית Kis Portás.</p>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.alerts{display:grid;gap:12px}
+.alert{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--pap);border-radius:12px;padding:14px 16px}
+.alert .ic{width:34px;height:34px;border-radius:50%;background:var(--pap);color:#fff;display:grid;place-items:center;font-weight:800}
+.alert b{display:block;font-size:17px;margin-bottom:2px}
+.alert p{margin:0;font-size:15.5px}
+.alert.y{border-inline-start-color:var(--tram)}.alert.y .ic{background:var(--tram);color:#14211f}
+.alert.g{border-inline-start-color:var(--river)}.alert.g .ic{background:var(--river)}
+</style>
+<section class="band" id="alerts" style="padding-top:0"><div class="wrap">
+ <h2>חשוב לדעת לפני שיוצאים</h2>
+ <div class="alerts">
+  <div class="alert"><span class="ic">!</span><div><b>אתם נוסעים בסוף שבוע של פסחא</b><p>שישי 26.3 (שישי הטוב) וראשון 28.3 הם חגים בהונגריה. סופרים, קניונים ושוק הענק סגורים בימים האלה. אטרקציות, מסעדות וברים פתוחים כרגיל, אבל כדאי להזמין שולחנות מראש. שבת היא יום רגיל, ולכן השוק הגדול נמצא ביום שבת במסלול.</p></div></div>
+  <div class="alert"><span class="ic">⏰</span><div><b>בלילה שבין שבת לראשון מזיזים את השעון</b><p>ב-02:00 השעון בהונגריה קופץ ל-03:00, כלומר בלילה הגדול של שבת יש שעה אחת פחות. הטלפונים יתעדכנו לבד, ושעת הטיסה חזרה (23:15) כבר לפי השעון החדש.</p></div></div>
+  <div class="alert y"><span class="ic">✡</span><div><b>בית הכנסת הגדול סגור בשבת</b><p>לכן הביקור בו ביום ראשון בבוקר. אין כניסה במכנסיים קצרים או בגופייה.</p></div></div>
+  <div class="alert g"><span class="ic">₣</span><div><b>כסף, תחבורה ומזג אוויר</b><p>כל מה שקשור לכסף נמצא בחלק הבא, עם מחשבון המרה. מוניות מזמינים באפליקציית <b>Bolt</b>, ותחבורה ציבורית דרך אפליקציית <b>BudapestGO</b>. בסוף מרץ בערך 5–15 מעלות: מעיל קל, שכבות ונעליים נוחות להליכה.</p></div></div>
+  <div class="alert g"><span class="ic">🛂</span><div><b>בגבול</b><p>ישראלים נכנסים להונגריה בלי ויזה. מאז 2025 אירופה מפעילה רישום ביומטרי בגבול (EES): טביעות אצבע ותמונה בכניסה הראשונה, אז ייתכן תור בביקורת הדרכונים בנחיתה. אישור הכניסה האלקטרוני ETIAS עוד לא פועל ואין לו תאריך התחלה. כדאי לבדוק ב-europa.eu/etias חודש לפני הטיסה.</p></div></div>
+  <div class="alert g"><span class="ic">🔌</span><div><b>חשמל, מים וטיפים</b><p>שקע אירופאי עגול (C/F, 230V). מטען ישראלי עם שני פינים עגולים נכנס, אבל תקע ישראלי של שלושה פינים לא נכנס, אז צריך מתאם. מי הברז ראויים לשתייה. טיפ במסעדה: בדרך כלל 10–15%, אבל קודם לבדוק בחשבון אם כבר הוסיפו דמי שירות (szervízdíj). אם כן, לא צריך להוסיף.</p></div></div>
+  <div class="alert"><span class="ic">☎</span><div><b>מספרי חירום</b><p>חירום כללי: <b>112</b> · משטרת התיירות (באנגלית): <b>+36 1 438 8080</b> · שגרירות ישראל: Fullánk u. 8, טלפון <b>+36 1 392 6200</b>. לשמור את המספרים בטלפון לפני שיוצאים.</p></div></div>
+ </div>
+</div></section>
+
+<style>
+#money{padding-top:0}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;background:var(--river);color:#fff;border-radius:16px;padding:18px}
+.conv label{font-size:14px;color:#cfe3e2;display:block;margin-bottom:4px}
+.conv input{width:100%;font:800 22px Assistant;padding:10px 12px;border-radius:10px;border:0;background:#fff;color:#14211f;min-height:48px}
+.conv .eq{font-family:"Secular One";font-size:26px;color:var(--tram);padding-bottom:8px}
+.rate{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:#cfe3e2}
+.rate input{width:110px;font-size:16px;padding:6px 8px;min-height:40px}
+.qt{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.qt div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.qt b{display:block;font-size:17px}.qt span{color:var(--mute);font-size:14px}
+.ils{color:var(--ok);font-weight:700;white-space:nowrap;font-size:.92em}
+.st.night .ils,.sh .ils{color:#7fe0a8}
+.mtips{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.mtips li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px}
+</style>
+<section class="band" id="money"><div class="wrap" data-noils>
+ <h2>כסף ומחשבון המרה</h2>
+ <div class="conv">
+  <div><label for="cft">פורינט (Ft)</label><input id="cft" inputmode="decimal" value="10,000"></div>
+  <span class="eq">=</span>
+  <div><label for="cil">שקלים (₪)</label><input id="cil" inputmode="decimal"></div>
+  <div class="rate"><label for="crate" style="margin:0">שער: 1,000 Ft =</label><input id="crate" inputmode="decimal" value="9.7"><span>₪ (שער אמצע, דצמבר 2026. אפשר לעדכן לפני הטיסה, וכל המחירים בדף מתעדכנים)</span></div>
+ </div>
+ <div class="qt" id="qt"></div>
+ <ul class="mtips">
+  <li>💳 <b>משלמים בעיקר באשראי.</b> כשהמסוף או הכספומט שואלים "לחייב בשקלים או בפורינט?", בוחרים תמיד <b>פורינט (HUF)</b>. אם בוחרים שקלים, המסוף קובע שער גרוע יותר.</li>
+  <li>🏧 <b>מזומן מוציאים מכספומט של בנק</b> (OTP, K&amp;H, Raiffeisen). לא להשתמש במכשירים הכחולים-צהובים של Euronet, שבהם העמלות והשער גרועים.</li>
+  <li>💱 <b>לא מחליפים כסף בשדה התעופה ולא בקיוסקים ברחוב Váci</b>, שם השער גרוע בהרבה. אם רוצים להחליף מזומן, מביאים יורו (שקלים כמעט לא מחליפים שם) ומשווים שער בכמה צ'יינג'ים בעיר לפני שמחליפים.</li>
+  <li>👛 <b>כמה מזומן?</b> בערך 15,000–20,000 Ft לאדם מספיקים לדוכנים, לשוק ולטיפים. כל השאר באשראי.</li>
+ </ul>
+</div></section>
+
+<section class="band" id="cal" style="padding-top:0"><div class="wrap">
+ <h2>התראות לכל היציאות</h2>
+ <div class="card">
+  <p style="margin:0 0 12px">מוסיפים את המסלול ליומן בטלפון, וכל אחד מכם מקבל התראה לפני כל יציאה, למשל <b>"⏰ שימו לב – בעוד 30 דקות: שייט לילי על הדנובה. יש להתכונן ליציאה!"</b>. ההתראות עובדות גם בלי קליטה, ובשעון של בודפשט.</p>
+  <a class="ticket" href="budapest-2027.ics" style="display:inline-block;font-size:17px;padding:12px 20px;text-decoration:none">📅 הוספת 35 האירועים ליומן</a>
+  <ul class="kv" style="margin-top:14px">
+   <li><b>אייפון:</b> לוחצים על הכפתור ב-Safari ← <b>הוסף הכול</b> ← בוחרים יומן.</li>
+   <li><b>אנדרואיד:</b> הקובץ יורד לטלפון. פותחים אותו מההורדות ובוחרים את אפליקציית היומן. אם זה לא עובד: נכנסים במחשב ל-calendar.google.com ← ⚙️ הגדרות ← ייבוא וייצוא ← מעלים את הקובץ.</li>
+   <li>אם המסלול משתנה, מוחקים את האירועים הישנים ומוסיפים שוב.</li>
+  </ul>
+ </div>
+</div></section>
+
+<style>
+#days{background:light-dark(#eef4f2,#101b1d)}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{flex:1 1 0;font:inherit;font-weight:800;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 6px;cursor:pointer;min-height:56px;line-height:1.2}
+.tabs button small{display:block;font-weight:600;font-size:12.5px;color:var(--mute)}
+.tabs button[aria-selected=true]{border-color:var(--c);background:var(--c);color:#fff}
+.tabs button[aria-selected=true] small{color:#ffffffcc}
+.tabs button:focus-visible{outline:3px solid var(--tram);outline-offset:2px}
+.dayhead{border-radius:16px;padding:18px;color:#fff;background:var(--c);margin-bottom:16px}
+.dayhead h3{font-size:clamp(24px,4vw,32px)}
+.dayhead p{margin:6px 0 0;color:#ffffffdd}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;inset-inline-start:63px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.st{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:0 0 18px;position:relative}
+.st time{font-family:"Secular One";font-size:20px;line-height:1.2;text-align:end;white-space:nowrap;padding-top:14px}
+.st .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.st .box::before{content:"";position:absolute;inset-inline-start:-14px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+.st h4{margin:0 0 4px;font-size:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.st p{margin:0;font-size:15.5px}
+.num{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:inline-grid;place-items:center;font-size:12.5px;font-weight:800;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13.5px;border-radius:999px;padding:4px 10px;background:light-dark(#f1f3ee,#1d2c2f);border:1px solid var(--line);white-space:nowrap;text-decoration:none}
+.chip.pay{background:light-dark(#fff4d1,#3a3112);border-color:transparent}
+.chip.bk{background:var(--pap);color:#fff;border-color:transparent}
+a.chip:hover{border-color:var(--river)}
+.st.rest .box{background:transparent;border-style:dashed}
+.st.night .box{background:#13232a;color:#eef2ef;border-color:#13232a}.st.night .chip{background:#203840;color:#eef2ef;border-color:#2c4a53}
+.ph{margin:10px 0 0;border-radius:12px;overflow:hidden;position:relative;background:var(--line);aspect-ratio:16/9}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
+.ph img.ld{opacity:1}
+.ph a{position:absolute;bottom:6px;inset-inline-start:6px;font-size:11px;background:#0008;color:#fff;border-radius:6px;padding:2px 7px;text-decoration:none}
+@media(min-width:700px){.ph{aspect-ratio:21/9}}
+.tip{margin-top:8px;font-size:14.5px;color:var(--mute)}
+.st.night .tip{color:#b6c9c6}
+@media(max-width:520px){.tl::before{inset-inline-start:51px}.st{grid-template-columns:44px 1fr;gap:16px}.st time{font-size:17px}}
+</style>
+<section class="band" id="days"><div class="wrap">
+ <h2>המסלול, שעה אחר שעה</h2>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div id="day"></div>
+ <p class="note">מחירים לפי האתרים הרשמיים ב-2026, ייתכן שיתעדכנו ב-2027. זמני הליכה ונסיעה משוערים.</p>
+</div></section>
+
+<style>
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checks label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.checks input{width:22px;height:22px;accent-color:var(--river);flex:none;margin-top:2px}
+.checks .t b{display:block}
+.checks .t span{font-size:14.5px;color:var(--mute)}
+.checks input:checked+.t{opacity:.55;text-decoration:line-through}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+</style>
+<section class="band" id="book"><div class="wrap">
+ <h2>להזמין מראש</h2>
+ <p style="margin:0;color:var(--mute)">אלה המקומות שבהם מתמלאים תורים או שעות. שווה לסגור אותם כמה שבועות לפני הטיסה.</p>
+ <div class="prog"><i id="pb"></i></div>
+ <ul class="checks" id="booklist"></ul>
+</div></section>
+
+<section class="band" id="pack" style="padding-top:0"><div class="wrap">
+ <h2>מה לארוז</h2>
+ <div class="prog"><i id="pp"></i></div>
+ <ul class="checks" id="packlist"></ul>
+</div></section>
+
+<style>
+footer{background:var(--river2);color:#cfe3e2;text-align:center;padding:28px 16px;font-size:14.5px}
+footer b{color:var(--tram);font-family:"Secular One";font-size:20px;display:block;margin-bottom:4px}
+</style>
+<footer><b>Jó utat!</b>נסיעה טובה, חבר'ה<span id="ver" style="display:block;margin-top:10px;font-size:11px;opacity:.35;cursor:pointer">v1.3</span></footer>
+
+<style>
+.idlg{position:fixed;inset:0;z-index:40;background:#000a;display:grid;place-items:end center;padding:16px}
+.idlg[hidden]{display:none}
+.idlg .c{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;max-width:420px;width:100%}
+.idlg h3{font-size:22px;margin-bottom:8px}.idlg ol{margin:0 0 14px;padding-inline-start:20px;line-height:1.8}
+.idlg button{width:100%;min-height:46px;border:0;border-radius:12px;background:var(--tram);color:#14211f;font:800 17px Assistant;cursor:pointer}
+</style>
+<div class="idlg" id="idlg" hidden role="dialog" aria-modal="true" aria-label="הוספה למסך הבית"><div class="c">
+ <h3>📲 להוסיף למסך הבית</h3>
+ <ol><li>לוחצים על כפתור השיתוף <b>⎙</b> בתחתית Safari</li><li>גוללים ובוחרים <b>"הוספה למסך הבית"</b></li><li>לוחצים <b>"הוסף"</b></li></ol>
+ <p class="note" style="margin:0 0 14px">מעכשיו הדף נפתח כמו אפליקציה, וגם בלי קליטה: המסלול, המפה, התמונות שכבר נטענו והקופה (התנועות יסתנכרנו כשתחזור הקליטה).</p>
+ <button id="idx">הבנתי</button>
+</div></div>
+<style>
+.sh-bg{position:fixed;inset:0;background:#000a;z-index:20;display:none}
+.sh{position:fixed;inset-inline:0;bottom:0;z-index:21;max-height:88vh;overflow:auto;background:#121014;color:#f1eaf2;border-radius:20px 20px 0 0;padding:18px max(5vw,16px) 28px;transform:translateY(105%);transition:transform .3s}
+.sh.open{transform:none}.sh-bg.open{display:block}
+.sh .in{max-width:760px;margin:0 auto}
+.sh h3{font-size:26px;color:#ff5fa2;margin:6px 0 4px}
+.sh .x{float:left;background:#2a2230;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+.sh .cl{background:#1d1820;border:1px solid #33283a;border-radius:14px;padding:14px 16px;margin-top:12px}
+.sh .cl b{font-size:18px}.sh .cl p{margin:4px 0 0;font-size:15px;color:#d8cbdc}
+.sh .when{display:inline-block;background:#ff5fa2;color:#121014;font-weight:800;font-size:12.5px;border-radius:6px;padding:2px 8px;margin-inline-start:6px}
+.sh .cl a{display:inline-block;margin-top:8px;font-size:14px;color:#ffb3d3}
+.sh .neon{height:96px;border-radius:12px;margin:-2px -4px 12px;background:radial-gradient(120% 140% at 50% 0%,#2a0f2e,#0d0a10 70%);display:flex;align-items:center;justify-content:center;gap:16px;overflow:hidden;position:relative}
+.sh .neon svg{width:54px;height:54px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor);animation:fl 4s infinite}
+.sh .neon i{font:400 26px "Secular One",sans-serif;font-style:normal;color:#fff;letter-spacing:1px;text-shadow:0 0 6px var(--c),0 0 16px var(--c),0 0 30px var(--c)}
+.sh .neon::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,#0006)}
+@keyframes fl{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
+.sh .hero{height:120px;border-radius:14px;margin:12px 0 4px;background:linear-gradient(180deg,#120818,#2b0d2a 60%,#4a1240);position:relative;overflow:hidden}
+.sh .hero svg{position:absolute;inset:0;width:100%;height:100%}
+.sh .rules{background:#2b1414;border:1px solid #5c2424;border-radius:14px;padding:14px 16px;margin-top:16px}
+.sh .rules b{color:#ff8a8a;font-size:18px}.sh .rules ul{margin:8px 0 0;padding-inline-start:18px;font-size:15px}.sh .rules li{margin:4px 0}
+</style>
+<div class="sh-bg" id="shbg"></div>
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-label="אחרי חצות"><div class="in">
+ <button class="x" id="shx" aria-label="סגירה">✕</button>
+ <h3>אחרי חצות 🤫</h3>
+<div class="hero" aria-hidden="true"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice">
+  <g fill="#fff" opacity=".7"><circle cx="40" cy="20" r="1.2"/><circle cx="110" cy="34" r="1"/><circle cx="190" cy="14" r="1.4"/><circle cx="260" cy="30" r="1"/><circle cx="340" cy="18" r="1.2"/><circle cx="380" cy="44" r="1"/></g>
+  <circle cx="330" cy="38" r="16" fill="#ffe9f3" opacity=".85"/>
+  <g fill="#0d0710"><rect x="0" y="78" width="40" height="42"/><rect x="36" y="62" width="34" height="58"/><rect x="66" y="84" width="30" height="36"/><rect x="92" y="54" width="44" height="66"/><rect x="132" y="72" width="36" height="48"/><rect x="164" y="60" width="30" height="60"/><rect x="190" y="80" width="46" height="40"/><rect x="232" y="50" width="38" height="70"/><rect x="266" y="76" width="40" height="44"/><rect x="302" y="64" width="34" height="56"/><rect x="332" y="82" width="68" height="38"/></g>
+  <g fill="#ff5fa2"><rect x="100" y="66" width="5" height="5"/><rect x="118" y="80" width="5" height="5"/><rect x="242" y="62" width="5" height="5"/><rect x="254" y="88" width="5" height="5"/></g>
+  <g fill="#5fd4ff"><rect x="44" y="74" width="5" height="5"/><rect x="172" y="70" width="5" height="5"/><rect x="310" y="76" width="5" height="5"/></g>
+  <g fill="#ffd166"><rect x="56" y="92" width="5" height="5"/><rect x="200" y="92" width="5" height="5"/><rect x="282" y="90" width="5" height="5"/><rect x="146" y="84" width="5" height="5"/></g>
+  <text x="200" y="112" text-anchor="middle" font-family="Secular One" font-size="15" fill="#fff" style="filter:drop-shadow(0 0 6px #ff5fa2)">BUDAPEST · AFTER DARK</text>
+ </svg></div>
+ <p style="margin:0;color:#d8cbdc;font-size:15px">מה שקורה בבודפשט נשאר בבודפשט. כל המקומות כאן נבחרו מתוך המלצות מקומיות, ויש לגביהם פרסום מחירים. בחג השעות יכולות להשתנות, אז כדאי לבדוק באותו ערב.</p>
+
+ <div class="cl"><div class="neon" style="--c:#ff5fa2;color:#ff5fa2"><svg viewBox="0 0 54 54" stroke="currentColor" aria-hidden="true"><path d="M27 6l6 13 14 1.5-10.5 9.5 3 14L27 37l-12.5 7 3-14L7 20.5 21 19z"/></svg><i>MARILYN</i></div><b>Marilyn Night Club</b><span class="when">שישי, אחרי Instant</span>
+  <p>נחשב שנים למועדון החשפנות הטוב בעיר: כ-30 רקדניות על ארבע במות בשתי קומות, ומופעים כל הלילה. היתרון הגדול: <b>Baross u. 4, ברובע 8, 5 דקות הליכה מהדירה</b>. חוזרים הביתה ברגל.</p>
+  <a href="https://www.google.com/maps/search/?api=1&query=Marilyn+Night+Club+Baross+utca+4+Budapest">📍 מפה</a></div>
+
+ <div class="cl"><div class="neon" style="--c:#5fd4ff;color:#5fd4ff"><svg viewBox="0 0 54 54" stroke="currentColor" aria-hidden="true"><circle cx="27" cy="30" r="17"/><path d="M10 30h34M27 13v34M14 21h26M14 39h26M20 14c-4 10-4 22 0 32M34 14c4 10 4 22 0 32M27 4v9"/></svg><i>4 PLAY</i></div><b>4 Play Lounge</b><span class="when">שבת, הלילה הגדול</span>
+  <p>Nagymező u. 49, רובע 6, "רחוב הברודווי" של בודפשט. המקום הכי מומלץ לקבוצות של חבר'ה: כניסה חינם ומחירים מפורסמים. ריקוד פרטי כ-5,000 Ft לחמש דקות, בירה 1,000–1,500 Ft. בשישי ובשבת פתוח עד 05:00, ואם מתקשרים מראש יש הסעה חינם.</p>
+  <a href="https://www.google.com/maps/search/?api=1&query=4+Play+Lounge+Nagymez%C5%91+utca+49+Budapest">📍 מפה</a></div>
+
+ <div class="cl"><div class="neon" style="--c:#ffd166;color:#ffd166"><svg viewBox="0 0 54 54" stroke="currentColor" aria-hidden="true"><path d="M8 40l3-22 10 10 6-16 6 16 10-10 3 22z"/><path d="M8 46h38"/><circle cx="11" cy="16" r="2.5"/><circle cx="27" cy="9" r="2.5"/><circle cx="43" cy="16" r="2.5"/></svg><i>PALACE</i></div><b>Palace Lounge &amp; Club</b><span class="when">חלופה מעוצבת</span>
+  <p>Sas u. 9, רובע 5, ליד הבזיליקה. יותר יוקרתי, עם מסעדה ולאונג'. הכניסה 3,000 Ft וריקוד פרטי כ-10,000 Ft. המועדון פתוח 21:00–05:00.</p>
+  <a href="https://www.google.com/maps/search/?api=1&query=Palace+Lounge+Club+Sas+utca+9+Budapest">📍 מפה</a></div>
+
+ <div class="cl"><div class="neon" style="--c:#b28dff;color:#b28dff"><svg viewBox="0 0 54 54" stroke="currentColor" aria-hidden="true"><path d="M10 10h34L27 30z"/><path d="M27 30v15M18 46h18M36 6l-6 12"/><circle cx="38" cy="16" r="3"/></svg><i>HALLO</i></div><b>Hallo Bar</b><span class="when">חמישי, אם יש כוח</span>
+  <p>Király u. 65, רובע 7, ליד Gozsdu. אחד מברי החשפנות הוותיקים בעיר, הכניסה חינם ויש מחירון בעמוד הפייסבוק שלהם. ריקוד פרטי כ-10,000 Ft, בירה 2,000–3,000 Ft.</p>
+  <a href="https://www.google.com/maps/search/?api=1&query=Hallo+Bar+Kir%C3%A1ly+utca+65+Budapest">📍 מפה</a></div>
+
+ <div class="rules"><b>⚠️ כללי ברזל: כאן תיירים מאבדים הכי הרבה כסף בבודפשט</b>
+  <ul>
+   <li>הולכים <b>רק</b> למקומות מהרשימה. לא נכנסים לשום מועדון ברחוב Váci, ולא ל-Mambo (ברשימה השחורה).</li>
+   <li>אם בחורות פונות אליכם ברחוב ומזמינות לבר, או נהג מונית "ממליץ" על מקום, זו עקיצה. אומרים לא וממשיכים ללכת.</li>
+   <li>לפני כל הזמנה מבקשים מחירון, ושואלים בקול את המחיר של כל ריקוד ושל כל משקה לרקדנית. בלי הפתעות.</li>
+   <li>משלמים על כל סבב מיד, ולא "פותחים חשבון". מועדון עם כספומט משלו זה סימן אזהרה.</li>
+   <li>הכוס תמיד ביד או מול העיניים. דווח על סימום משקאות במועדוני חשפנות.</li>
+   <li>חוזרים רק ב-Bolt או ברגל, ונשארים שלושתכם ביחד.</li>
+   <li>אם מנסים להכריח לשלם חשבון מנופח: משטרת התיירות <b>+36 1 438 8080</b> (באנגלית).</li>
+  </ul></div>
+</div></div>
+
+<script>
+{
+const Q=s=>encodeURIComponent(s);
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+Q(q);
+const wz=q=>'https://waze.com/ul?q='+Q(q)+'&navigate=yes';
+
+/* stops: id, day, name, lat, lon */
+const P=[
+ [0,0,'הדירה · Szentkirályi u. 6',47.4928,19.0631],
+ [1,1,'בית הכנסת Rumbach',47.4977,19.0596],
+ [2,1,'Gozsdu Udvar',47.4983,19.0583],
+ [3,1,'בזיליקת סנט איסטוון',47.5009,19.0539],
+ [4,1,'Szimpla Kert',47.4970,19.0633],
+ [5,2,'הפרלמנט',47.5071,19.0457],
+ [6,2,'הנעליים על הדנובה',47.5046,19.0448],
+ [7,2,'גשר השלשלאות',47.4989,19.0437],
+ [8,2,'מצודת הדייגים',47.5022,19.0348],
+ [9,2,'בית החולים בסלע',47.5016,19.0321],
+ [10,2,'שייט לילי',47.4962,19.0491],
+ [11,2,'Instant-Fogas',47.4986,19.0640],
+ [12,3,'השוק הגדול',47.4870,19.0584],
+ [13,3,'כיכר Vörösmarty',47.4963,19.0506],
+ [14,3,'כיכר הגיבורים',47.5149,19.0778],
+ [15,3,'בית הטרור',47.5068,19.0653],
+ [16,3,'גבעת גלרט',47.4868,19.0470],
+ [17,4,'בית הכנסת הגדול',47.4959,19.0606],
+ [18,4,'האי מרגיט',47.5175,19.0478],
+ [19,4,'New York Café',47.4986,19.0705],
+ [20,0,'לוקרים למזוודות',47.4960,19.0644]
+];
+const CL=['#14211f','#0f7a8a','#d1462f','#b9860b','#5b4bb5'];
+const X=lon=>(lon-19.022)/0.064*600, Y=lat=>(47.522-lat)/0.040*640;
+
+function drawMap(){
+ const river=[[47.535,19.0505],[47.522,19.0478],[47.512,19.0458],[47.505,19.0446],[47.499,19.0437],[47.494,19.0462],[47.4905,19.0487],[47.486,19.0535],[47.481,19.0572],[47.470,19.0620]].map(p=>X(p[1]).toFixed(1)+','+Y(p[0]).toFixed(1)).join(' ');
+ const bridges=[[47.4989,19.0378,19.0475],[47.4910,19.0435,19.0535],[47.4853,19.0498,19.0590],[47.5128,19.0405,19.0510]];
+ let s='<rect width="600" height="640" style="fill:light-dark(#eef2ea,#122023)"/>';
+ s+='<path d="M0 0 L'+X(19.0435)+' 0 L'+X(19.040)+' 640 L0 640Z" style="fill:light-dark(#e3e9dd,#16282a)"/>';
+ s+='<text x="40" y="600" font-size="22" font-family="Secular One" style="fill:light-dark(#9aa79f,#3d5559)">בודה</text><text x="520" y="600" font-size="22" font-family="Secular One" style="fill:light-dark(#9aa79f,#3d5559)">פשט</text>';
+ s+='<polyline points="'+river+'" fill="none" stroke="#7fb6c2" stroke-width="30" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/>';
+ s+='<ellipse cx="'+X(19.0478)+'" cy="'+Y(47.521)+'" rx="12" ry="40" style="fill:light-dark(#cfe0c4,#1f3a30)"/>';
+ s+=bridges.map(b=>'<line x1="'+X(b[1])+'" y1="'+Y(b[0])+'" x2="'+X(b[2])+'" y2="'+Y(b[0])+'" style="stroke:light-dark(#8c938c,#5d6f6f)" stroke-width="4"/>').join('');
+ s+='<path d="M'+X(19.0555)+' '+Y(47.4865)+' L'+X(19.073)+' '+Y(47.498)+' L'+X(19.0775)+' '+Y(47.507)+' L'+X(19.0605)+' '+Y(47.5025)+'" fill="none" style="stroke:light-dark(#d9c48a,#5a4c25)" stroke-width="5" stroke-dasharray="1 0" opacity=".7"/>';
+ s+='<text x="'+(X(19.0745)+6)+'" y="'+Y(47.4995)+'" font-size="12" style="fill:light-dark(#8f7b3f,#a9965e)">טבעת גדולה</text>';
+ s+='<line x1="'+X(19.0555)+'" y1="'+Y(47.5025)+'" x2="'+X(19.0778)+'" y2="'+Y(47.5149)+'" style="stroke:light-dark(#d9c48a,#5a4c25)" stroke-width="4" opacity=".7"/>';
+ s+='<text x="'+X(19.068)+'" y="'+(Y(47.5105)-8)+'" font-size="12" style="fill:light-dark(#8f7b3f,#a9965e)" transform="rotate(-28 '+X(19.068)+' '+(Y(47.5105)-8)+')">אנדראשי</text>';
+ s+=P.map(p=>{const x=X(p[4]),y=Y(p[3]);const lab=p[0]===0?'⌂':p[0];return '<g><circle cx="'+x+'" cy="'+y+'" r="12" fill="'+CL[p[1]]+'" stroke="#fff" stroke-width="2.5"/><text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Assistant">'+lab+'</text></g>'}).join('');
+ document.getElementById('mapsvg').innerHTML=s;
+ document.getElementById('legend').innerHTML=P.map(p=>'<li><span class="pin '+(p[1]===0?'home':'d'+p[1])+'">'+(p[0]===0?'⌂':p[0])+'</span>'+p[2]+'</li>').join('');
+}
+drawMap();
+
+/* days */
+const D=[
+{t:'חמישי 25.3',s:'נחיתה',c:'#0f7a8a',h:'נחיתה, הרובע היהודי ו-Szimpla',p:'קמים ב-02:30, אז היום בנוי עם מנוחה ארוכה אחר הצהריים. הערב בסגנון חימום לסוף השבוע.',
+ st:[
+ ['08:35','','נוחתים בטרמינל 2','אחרי מזוודות ודרכון, בסביבות 09:15 יוצאים החוצה.',[],''],
+ ['09:15','','אוטובוס 100E לעיר','התחנה ממש מול היציאה מהטרמינל. קונים כרטיס על האוטובוס עם כרטיס אשראי בלי מגע (כל אחד בנפרד). יורדים ב-<b>Astoria</b> (~40 דקות), ומשם 5 דקות הליכה ללוקרים ולדירה ב-Szentkirályi u. 6. אפשרות נוספת: Bolt לשלושה, ~11,000 Ft לכולם, יוצא כמעט אותו מחיר לאדם ומגיע עד הדלת.',[['pay','2,500 Ft לאדם'],['m','Astoria Budapest']],''],
+ ['10:00','20','מפקידים מזוודות בלוקרים','בדירה אין שמירת מזוודות, ואלה שני הלוקרים שהמארחות המליצו עליהם, שניהם 5 דקות הליכה מהדירה. <b>Lockers Budapest</b>: לוקרים בשירות עצמי ברובע 7. <b>Bounce</b>: נקודת שמירה ליד Astoria, מזמינים מראש באפליקציה. מספיק לוקר אחד או שניים גדולים לשלושה. לבדוק מראש גדלים ומחיר.',[['ln','https://maps.app.goo.gl/UMB1s4osSk8iKbRB6','📍 Lockers Budapest'],['ln','https://maps.app.goo.gl/hURLmuyhbtjqFZrx5','📍 Bounce Astoria']],'משם ממשיכים לארוחת בוקר ולשאר היום, בלי לסחוב מזוודות.'],
+ ['10:30','','ארוחת בוקר ברובע היהודי','בתי קפה ברחובות Kazinczy ו-Dob, 5–8 דקות הליכה מהדירה.',[['m','Kazinczy utca Budapest']],''],
+ ['11:30','1','בית הכנסת Rumbach וסיור ברובע','בית כנסת בסגנון מורי משוחזר ומרהיב (פתוח ראשון–חמישי 10:00–18:00). משם לרחוב Kazinczy עם ציורי הקיר הענקיים, ובחוץ רואים את בית הכנסת הגדול (נכנסים אליו ביום ראשון).',[['pay','כרטיס בכניסה'],['m','Rumbach Street Synagogue']],'לבוש: כתפיים וברכיים מכוסות.'],
+ ['12:30','2','Gozsdu Udvar','מעבר של שבע חצרות מחוברות, מלא ברים ומסעדות. ביום הוא שקט ויפה, ובלילה הוא אחד ממרכזי הבילוי. טוב להכיר אותו עכשיו.',[['m','Gozsdu Udvar']],''],
+ ['13:00','','צהריים: גולאש ב-Frici Papa','מסעדה הונגרית ותיקה, זולה ועממית (Király u. 55). להזמין גולאש ופפריקש עוף.',[['m','Frici Papa Budapest']],''],
+ ['14:15','3','בזיליקת סנט איסטוון ותצפית הכיפה','~15 דקות הליכה. הכנסייה הגדולה בעיר, ומעל יש מרפסת תצפית 360° על כל בודפשט. אפשר לעלות במדרגות או במעלית. הדרך הכי טובה להבין את העיר ביום הראשון.',[['pay','כרטיס לכנסייה ולתצפית במקום'],['m','St. Stephen\'s Basilica']],''],
+ ['15:15','20','אוספים מזוודות ונכנסים לדירה','~20 דקות הליכה מהבזיליקה ללוקרים, ומשם 5 דקות לדירה. צ\'ק-אין מ-15:00. אם המארחות יודיעו שהדירה מוכנה קודם, אפשר להקדים. מתמקמים ונחים 2–3 שעות. ער מ-02:30? זה הזמן.',[],'rest'],
+ ['18:15','','🛍️ אופציה: שופינג בקניון','חמישי הוא יום רגיל, ואחריו רוב החנויות סגורות עד שבת. <b>Corvin Plaza</b> ברובע 8 הוא הכי קרוב (Bolt של כמה דקות). <b>WestEnd City Center</b> ליד Nyugati גדול יותר (~15 דקות). שעה של קניות וחוזרים לארוחת ערב. לבדוק שעת סגירה, בדרך כלל 20:00–21:00.',[['m','Corvin Plaza Budapest'],['m2','WestEnd City Center Budapest']],'אם אתם גמורים מהיום, לדלג ולעשות שופינג בשבת.'],
+ ['19:30','','ארוחת ערב ב-Mazel Tov','מסעדה ים-תיכונית בחצר מקורה ומוארת (Akácfa u. 47), 7 דקות מהדירה. חומוס, שווארמה וקוקטיילים, מושלם לערב הראשון.',[['bk','להזמין שולחן'],['m','Mazel Tov Budapest']],'night'],
+ ['21:30','4','Szimpla Kert, בר ההריסות הראשון','האבא של כל ברי ההריסות: בניין מתפורר מלא חדרים, אורות, גרוטאות ואמנות. כניסה חופשית, פתוח עד 04:00. היום רק טועמים, כי מחר מתחילים מוקדם.',[['pay','כניסה חינם'],['m','Szimpla Kert']],'night']
+ ]},
+{t:'שישי 26.3',s:'הטירה',c:'#d1462f',h:'הפרלמנט, הדנובה וגבעת הטירה',p:'היום הכי "בודפשט" בטיול: שני צדי הנהר ברגל, ובערב העיר מוארת מהמים. שישי הטוב, אז חנויות סגורות, אבל כל המקומות במסלול פועלים.',
+ st:[
+ ['08:30','','ארוחת בוקר','ליד הדירה.',[],''],
+ ['09:20','','מטרו M2 לפרלמנט','מ-Astoria שלוש תחנות עד <b>Kossuth Lajos tér</b> (~10 דקות). כרטיסים באפליקציית BudapestGO.',[['m','Kossuth Lajos tér']],''],
+ ['10:00','5','סיור בפרלמנט','אחד הבניינים היפים באירופה: גרם המדרגות המוזהב, הכתר ההונגרי ואולם המושבים. הסיור 45 דקות, ומגיעים 20 דקות לפני בגלל הבידוק הביטחוני. מחיר לאזרחים מחוץ לאיחוד האירופי.',[['pay','14,000 Ft לאדם'],['bk','jegymester.hu'],['m','Hungarian Parliament Building']],'כרטיסים נגמרים 1–3 שבועות מראש. אם אין סיור בשעה הזאת, לקחו את הקרוב ולהזיז את הבוקר.'],
+ ['11:00','6','הנעליים על גדת הדנובה','5 דקות הליכה דרומה לאורך הנהר. אנדרטה של 60 זוגות נעלי ברזל לזכר היהודים שנורו כאן לתוך הנהר ב-1944–45. רגע שקט וחשוב.',[['pay','חינם'],['m','Shoes on the Danube Bank']],''],
+ ['11:30','7','חוצים ברגל את גשר השלשלאות','הגשר המפורסם של העיר, עם האריות. ~10 דקות הליכה ונוף לשני הצדדים. בצד השני: כיכר Clark Ádám.',[['pay','חינם'],['m','Széchenyi Chain Bridge']],''],
+ ['11:50','','עולים לגבעת הטירה','אפשרות א\': הרכבל ההיסטורי (Sikló) מהכיכר, דקה וחצי של נסיעה ונוף, אבל יש תור ומחיר. אפשרות ב\': אוטובוס 16 מהכיכר, 5 דקות. אפשרות ג\': מדרגות ושבילים ברגל, ~15 דקות עלייה.',[['m','Budapest Castle Hill Funicular']],''],
+ ['12:15','8','מצודת הדייגים וכנסיית מתיאש','המקום הכי מצולם בבודפשט: מגדלים לבנים כמו מאגדה, עם נוף לפרלמנט מעבר לנהר. רוב המצודה חינם, ורק הטרסה העליונה בתשלום. כנסיית מתיאש הצבעונית ממש לידה.',[['pay','טרסה עליונה 1,700 Ft'],['m','Fisherman\'s Bastion']],''],
+ ['13:15','','צהריים ברובע הטירה','מסעדות ברחובות Tárnok ו-Úri. לקינוח: עוגה בקונדיטוריה Ruszwurm (קטנה ועתיקה, מ-1827).',[['m','Ruszwurm Cukrászda']],''],
+ ['14:30','9','בית החולים בסלע','בית חולים סודי ממלחמת העולם השנייה ובונקר אטומי מהמלחמה הקרה, במערות מתחת לטירה. רק בסיור מודרך של שעה, שיוצא כל שעה עגולה. מרתק, ומתאים בול לחבר\'ה.',[['pay','בדקו מחיר באתר'],['bk','sziklakorhaz.eu'],['m','Hospital in the Rock']],''],
+ ['15:45','','טיילת ארמון בודה ויורדים','10 דקות הליכה לחצרות הארמון ולמרפסת התצפית מעל הנהר. יורדים במדרגות הנעות של Várkert Bazár, ומשם Bolt לדירה (~15 דקות).',[['m','Várkert Bazár']],''],
+ ['16:30','0','מנוחה, מקלחת והתארגנות','שעתיים וחצי בדירה. לבוש לערב: הולכים לבר-מועדון.',[],'rest'],
+ ['19:00','','ארוחת ערב הונגרית','מסעדה ליד הנהר בצד פשט (Bolt של 10 דקות), כדי להיות קרובים לשייט.',[['bk','להזמין שולחן']],'night'],
+ ['20:30','10','שייט לילי על הדנובה','שעה על המים: הפרלמנט, הטירה והגשרים מוארים בזהב. הרגע הכי מרשים בטיול. יוצאים מהרציפים ליד כיכר Vigadó. רוב החברות מציעות משקה כלול.',[['bk','להזמין מראש'],['m','Vigadó tér Budapest']],'night'],
+ ['22:00','11','Instant-Fogas','מתחם בילוי ענק ברובע 7 (Akácfa u. 49–51): כמה ברים ורחבות ריקודים, עשרות חדרים וסגנונות מוזיקה שונים בבניין אחד. ~10 דקות הליכה מהדירה, אז אין צורך לחשוב איך חוזרים.',[['m','Instant-Fogas Budapest']],'night']
+ ]},
+{t:'שבת 27.3',s:'אנדראשי',c:'#b9860b',h:'שוק, המטרו העתיק, אנדראשי ושקיעה מגלרט',p:'יום של צד פשט: אוכל, היסטוריה ושדרה מפורסמת, ובערב תצפית שקיעה ולילה גדול. שבת היא היום היחיד שבו השוק פתוח.',
+ st:[
+ ['09:00','','הולכים לשוק הגדול','~15 דקות הליכה מהדירה לאורך שדרות Múzeum, או Bolt קצר.',[],''],
+ ['09:15','12','השוק הגדול (Nagyvásárcsarnok)','בניין ברזל ענק עם גג רעפים צבעוני. למטה פפריקה, נקניקים ומזכרות, ולמעלה <b>לאנגוש</b>, בצק מטוגן עם שמנת וגבינה, זו ארוחת הבוקר. בשבת השוק פתוח רק עד הצהריים, ובחג יש בו גם דוכני פסחא.',[['pay','כניסה חינם'],['m','Great Market Hall Budapest']],'שישי וראשון סגור, לכן זה היום.'],
+ ['10:30','13','רחוב Váci וכיכר Vörösmarty','הולכים בשדרת המדרחוב הראשית צפונה (~15 דקות) עד הכיכר, שבה יש בפסחא שוק אביבי עם דוכני אוכל ומלאכה. קפה ועוגה בבית הקפה ההיסטורי Gerbeaud.',[['m','Vörösmarty tér']],''],
+ ['11:15','','🛍️ אופציה: שופינג ברחוב Váci','שבת היא יום הקניות הרגיל היחיד בחג. ברחוב Váci ובסביבה יש חנויות מותגים מוכרים ומזכרות. רוצים להתעכב? מוסיפים שעה וחצי כאן, יוצאים למטרו בערך ב-12:45 ומקצרים את הפארק העירוני.',[['m','Váci utca Budapest']],''],
+ ['11:30','','מטרו M1, הוותיק ביבשת','רכבת תחתית מ-1896 עם קרונות צהובים קטנים ותחנות עם אריחים. מ-Vörösmarty tér עד <b>Hősök tere</b> (~12 דקות). חוויה בפני עצמה.',[['m','Vörösmarty tér metro']],''],
+ ['12:00','14','כיכר הגיבורים והפארק העירוני','כיכר ענקית עם פסלי מייסדי הונגריה. מאחוריה טירת ויידהוניאד, שנראית כמו מסרט. מטיילים בפארק ורואים מבחוץ את מרחצאות סצ\'ני הצהובים, למי שמתגעגע 😉',[['pay','חינם'],['m','Heroes\' Square Budapest']],''],
+ ['13:15','','צהריים בדרך בשדרת אנדראשי','הולכים חזרה לאורך השדרה. יש בה הרבה בתי קפה ומסעדות.',[['m','Andrássy út']],''],
+ ['14:30','15','בית הטרור','המוזיאון המדובר בעיר, בבניין שבו פעלו המשטרה החשאית הנאצית ואחריה הקומוניסטית. מעוצב בצורה דרמטית, עם טנק בחצר ותאי מעצר במרתף. כבד אבל מרתק. כ-1.5 שעות. כרטיסים רק בקופה, הקופה נסגרת ב-17:30.',[['pay','4,000 Ft לאדם'],['m','House of Terror Budapest']],''],
+ ['16:15','0','חוזרים לדירה למנוחה קצרה','מטרו M1 או Bolt (~10 דקות). שעה של מנוחה.',[],'rest'],
+ ['17:30','16','שקיעה מגבעת גלרט','Bolt לראש הגבעה (~15 דקות) ליד פסל החירות. שקיעה בסביבות 18:10, עם נוף לכל הגשרים ולשני צדי העיר. יורדים ברגל בשבילים עד גשר אליזבת (~25 דקות) כשהאורות נדלקים.',[['pay','חינם'],['m','Liberty Statue Gellért Hill']],''],
+ ['19:00','0','מקלחת והתארגנות ללילה','Bolt לדירה ~10 דקות.',[],'rest'],
+ ['20:15','','ארוחת ערב ב-Karaván ובמה שמסביב','חצר אוכל רחוב ליד Szimpla (Kazinczy u. 18): המבורגרים, לאנגוש וקורטוש (עוגת ארובה). מהיר, זול ומעולה לפני ערב ארוך.',[['m','Karavan Street Food Budapest']],'night'],
+ ['21:30','2','הלילה הגדול: Gozsdu והסביבה','מתחילים בברים של Gozsdu Udvar וממשיכים לפי מצב הרוח: חוזרים ל-Szimpla או ל-Instant, או מגלים ברים חדשים ברחובות Kazinczy ו-Király. הכול 5–10 דקות מהדירה.',[['m','Gozsdu Udvar']],'night'],
+ ['02:00','','⏰ השעון קופץ ל-03:00','שעה אחת פחות לישון. הצ\'ק-אאוט מחר לא זז.',[],'night']
+ ]},
+{t:'ראשון 28.3',s:'אחרון',c:'#5b4bb5',h:'שוק Szimpla, בית הכנסת וחדר בריחה',p:'יום פסחא, חנויות סגורות, אבל כל מה שבמסלול פתוח. מזוודות נשמרות עד הערב, ויוצאים לשדה ב-19:30.',
+ st:[
+ ['09:30','20','צ\'ק-אאוט ומזוודות ללוקרים','לבדוק בהוראות של המארחות את שעת הצ\'ק-אאוט. המזוודות חוזרות לאותם לוקרים (או ל-Bounce) עד הערב. כדאי לוודא מראש שהם פתוחים ביום ראשון של פסחא ובשעות הערב.',[['ln','https://maps.app.goo.gl/UMB1s4osSk8iKbRB6','📍 Lockers Budapest'],['ln','https://maps.app.goo.gl/hURLmuyhbtjqFZrx5','📍 Bounce Astoria']],'rest'],
+ ['10:00','4','בראנץ\' בשוק האיכרים של Szimpla','בימי ראשון 09:00–14:00 החצר של Szimpla הופכת לשוק איכרים: גבינות, מאפים, ריבות ומשקאות, ולמעלה יש בראנץ\'. רואים את המקום באור יום, והוא אחר לגמרי.',[['pay','כניסה חינם'],['m','Szimpla Kert']],''],
+ ['11:00','17','בית הכנסת הגדול (Dohány)','בית הכנסת הגדול באירופה, והשני בגודלו בעולם. במתחם גם המוזיאון היהודי, עץ החיים לזכר הנספים ובית הקברות. כשעה וחצי, כולל סיור מודרך. כניסה אחרונה בשעה 15:00.',[['pay','~14,500 Ft לאדם'],['bk','jegy.hu'],['m','Dohány Street Synagogue']],'בלי מכנסיים קצרים ובלי גופייה.'],
+ ['13:00','','חדר בריחה, הרגע המיוחד','בודפשט נחשבת לעיר שבה חדרי הבריחה של אירופה התחילו, ויש בה עשרות חדרים ברמה גבוהה, רבים מהם ברובע 7. שעה של אדרנלין ביחד, מושלם לשלושה. לבחור חדר עם ביקורות טובות ולהזמין באנגלית.',[['bk','להזמין מראש'],['m','escape room Budapest District VII']],''],
+ ['14:30','18','האי מרגיט','חשמלית 4 או 6 משדרות הטבעת (Blaha Lujza tér) עד תחנת <b>Margitsziget</b> (~15 דקות). אי ירוק באמצע הדנובה: שבילים, מגדל מים, הריסות מנזר. אם יש השכרה, אפשר לשכור Bringóhintó, מכונית פדלים לכמה אנשים, וזה כיף גדול.',[['pay','חינם'],['m','Margaret Island Budapest']],'השכרת הפדלים עונתית, ובסוף מרץ ייתכן שעוד לא פועלת.'],
+ ['16:30','19','קפה ב-New York Café','"בית הקפה היפה בעולם": זהב, שיש ונברשות. יקר, אבל ביקור אחד שווה את זה. חשמלית 4/6 חזרה לתחנת Blaha Lujza ומשם 3 דקות הליכה.',[['m','New York Café Budapest']],'יכול להיות תור. אם ארוך, לוותר ולשבת על בירה ברובע.'],
+ ['17:45','','ארוחת פרידה ב-Menza','מסעדה הונגרית בעיצוב רטרו של שנות ה-70 (Liszt Ferenc tér 2), עם מנות הונגריות קלאסיות. בפסחא כדאי להזמין.',[['bk','להזמין שולחן'],['m','Menza Budapest']],''],
+ ['19:15','20','אוספים מזוודות מהלוקרים','5 דקות הליכה מ-Menza, ושם מזמינים Bolt.',[],'rest'],
+ ['19:30','','Bolt לשדה התעופה','~35 דקות, בערך 11,000 Ft לכולם. אפשרות נוספת: 100E מ-Astoria.',[['m','Budapest Airport Terminal 2']],''],
+ ['20:15','','בשדה, טרמינל 2B','שלוש שעות לפני הטיסה, כמקובל באל על. LY2368 ממריאה ב-23:15 ונוחתת בנתב"ג ב-03:25.',[],'']
+ ]}
+];
+
+const WK={1:'Rumbach_Street_Synagogue',2:'Gozsdu_udvar',3:"St._Stephen's_Basilica",4:'Szimpla_Kert',5:'Hungarian_Parliament_Building',6:'Shoes_on_the_Danube_Bank',7:'Széchenyi_Chain_Bridge',8:"Fisherman's_Bastion",9:'Hospital_in_the_Rock',10:'Budapest',12:'Great_Market_Hall_(Budapest)',13:'Vörösmarty_Square',14:"Heroes'_Square_(Budapest)",15:'House_of_Terror',16:'Gellért_Hill',17:'Dohány_Street_Synagogue',18:'Margaret_Island',19:'New_York_Palace'};
+const WX={'מטרו M1, הוותיק ביבשת':'Line_1_(Budapest_Metro)','עולים לגבעת הטירה':'Budavári_Sikló','טיילת ארמון בודה ויורדים':'Buda_Castle'};
+const WC={};try{Object.assign(WC,JSON.parse(localStorage.getItem('bud-img3')||'{}'))}catch(e){}
+async function wiki(keys){
+ const need=keys.filter(k=>!(k in WC));if(!need.length)return;
+ const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=960&redirects=1&titles='+encodeURIComponent(need.join('|'));
+ const j=await (await fetch(u)).json(),q=j.query||{},map={};
+ (q.normalized||[]).forEach(x=>map[x.from]=x.to);(q.redirects||[]).forEach(x=>map[x.from]=x.to);
+ const byT={};Object.values(q.pages||{}).forEach(pg=>{if(pg.thumbnail)byT[pg.title]=pg.thumbnail.source});
+ need.forEach(k=>{let t=k.replace(/_/g,' ');t=map[t]||t;t=map[t]||t;if(byT[t])WC[k]=byT[t]});
+ try{localStorage.setItem('bud-img3',JSON.stringify(WC))}catch(e){}
+}
+async function loadImgs(root){
+ const fs=[...root.querySelectorAll('.ph[data-w]')];if(!fs.length)return;
+ try{await wiki([...new Set(fs.map(f=>f.dataset.w))])}catch(e){}
+ fs.forEach(f=>{const u=WC[f.dataset.w],img=f.querySelector('img');if(!u)return f.remove();
+  let tried=0;img.onload=()=>img.classList.add('ld');
+  img.onerror=()=>{if(!tried&&/\/\d+px-/.test(img.src)){tried=1;img.src=img.src.replace(/\/\d+px-/,'/500px-')}else f.remove()};
+  img.referrerPolicy='no-referrer';img.src=u});
+}
+const tabs=document.getElementById('tabs'),day=document.getElementById('day');
+tabs.innerHTML=D.map((d,i)=>'<button role="tab" id="t'+i+'" style="--c:'+d.c+'" aria-selected="false">'+d.t+'<small>'+d.s+'</small></button>').join('');
+function chip(c){
+ if(c[0]==='m')return '<a class="chip" href="'+gm(c[1])+'">📍 Google Maps</a><a class="chip" href="'+wz(c[1])+'">Waze</a>';
+ if(c[0]==='m2')return '<a class="chip" href="'+gm(c[1])+'">📍 WestEnd</a>';
+ if(c[0]==='ln')return '<a class="chip" href="'+c[1]+'">'+c[2]+'</a>';
+ if(c[0]==='bk')return '<span class="chip bk">'+c[1]+'</span>';
+ return '<span class="chip pay">'+c[1]+'</span>';
+}
+function show(i){
+ const d=D[i];
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ day.style.setProperty('--c',d.c);
+ day.innerHTML='<div class="dayhead"><h3>'+d.h+'</h3><p>'+d.p+'</p></div><ol class="tl">'+d.st.map((s,j)=>'<li data-k="'+i+'-'+j+'" class="st '+s[5]+'"><time>'+s[0]+'</time><div class="box"><h4>'+(s[1]!==''?'<span class="num" style="background:'+(s[1]==='0'?'#14211f':d.c)+'">'+(s[1]==='0'?'⌂':s[1])+'</span>':'')+s[2]+'</h4><p>'+s[3]+'</p>'+((()=>{const k=WX[s[2]]||(s[1]!==''&&s[1]!=='0'&&s[1]!=='20'?WK[+s[1]]:'');return k?'<figure class="ph" data-w="'+k+'"><img alt="'+s[2].replace(/"/g,'')+'" loading="lazy"><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(k)+'">תמונה: ויקיפדיה</a></figure>':''})())+(s[4].length?'<div class="chips">'+s[4].map(chip).join('')+'</div>':'')+(s[6]?'':'')+'</div></li>').join('')+'</ol>';
+ // tips are stored as index 5 when not a class; handle separately
+ try{localStorage.setItem('bud-day',i)}catch(e){}
+ loadImgs(day);
+ if(window.ilsReady)annotate(day);
+ if(typeof markNow==='function')markNow();
+}
+// move tips: entries with text in [5] that isn't a class name
+D.forEach(d=>d.st.forEach(s=>{if(s[5]&&!['rest','night'].includes(s[5])){s[3]+='<span class="tip" style="display:block">💡 '+s[5]+'</span>';s[5]=''}}));
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(1))});
+tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowLeft'){show(Math.min(D.length-1,cur+1));tabs.children[Math.min(D.length-1,cur+1)].focus()}if(e.key==='ArrowRight'){show(Math.max(0,cur-1));tabs.children[Math.max(0,cur-1)].focus()}});
+const QN=new URLSearchParams(location.search).get('now');
+const NOW=()=>{if(QN){const t=new Date(QN.length<=16?QN+':00+01:00':QN);if(!isNaN(t))return t}return new Date()};
+const DATES=['2027-03-25','2027-03-26','2027-03-27','2027-03-28'];
+const SCH=[];D.forEach((d,i)=>d.st.forEach((s,j)=>{let dt=DATES[i];if(i===2&&s[0]<'05:00')dt=DATES[3];const off=dt<'2027-03-28'||s[0]<'03:00'?'+01:00':'+02:00';SCH.push({i,j,t:new Date(dt+'T'+s[0]+':00'+off),s})}));
+const W0=new Date('2027-03-25T00:00:00+02:00'),W1=new Date('2027-03-29T04:00:00+03:00');
+let curK='';
+function markNow(){
+ const n=NOW(),bar=document.getElementById('nowbar');
+ if(n<W0||n>W1){bar.hidden=true;curK='';return}
+ let c=null,x=null;for(const e of SCH){if(e.t<=n)c=e;else{x=e;break}}
+ curK=c?c.i+'-'+c.j:'';
+ document.querySelectorAll('.st.now').forEach(l=>l.classList.remove('now'));
+ const li=curK&&document.querySelector('[data-k="'+curK+'"]');if(li)li.classList.add('now');
+ const strip=t=>t.replace(/<[^>]+>/g,'');
+ let h1=c?'<b>עכשיו:</b> '+strip(c.s[2]):'<b>עוד מעט:</b> נוחתים בבודפשט ✈️';
+ let h2='';
+ if(x){const m=Math.round((x.t-n)/6e4),w=m<60?m+' דק\'':Math.floor(m/60)+' ש\' '+(m%60?m%60+' דק\'':'');const mp=x.s[4].find(c=>c[0]==='m');h2='<b>הבא:</b> '+strip(x.s[2])+' · בעוד '+w+' ('+x.s[0]+')'+(mp?' <a href="'+gm(mp[1])+'">📍 ניווט</a>':'')}
+ else h2='<b>בדרך הביתה:</b> טיסה LY2368 ב-23:15 ✈️';
+ bar.innerHTML='<button id="nowgo" aria-label="מעבר לתחנה הנוכחית">'+h1+'<br>'+h2.replace(/ <a.*$/,'')+'</button>'+(h2.match(/ <a.*$/)||[''])[0]+(QN?'<small>תצוגה מקדימה לשעה '+QN.replace('T',' ')+'</small>':'');
+ bar.hidden=false;
+}
+let start=0;
+{const n=NOW();if(n>=W0&&n<=W1){let c=SCH[0];for(const e of SCH)if(e.t<=n)c=e;start=c.i}else{try{const v=localStorage.getItem('bud-day');if(v!==null)start=+v}catch(e){}}}
+document.getElementById('nowbar').addEventListener('click',e=>{if(!e.target.closest('#nowgo')||!curK)return;const i=+curK.split('-')[0];show(i);const li=document.querySelector('[data-k="'+curK+'"]');if(li)li.scrollIntoView({behavior:'smooth',block:'center'})});
+setInterval(markNow,30000);
+show(start);markNow();
+
+/* countdown: dep 25.3.2027 06:00 Israel (UTC+2) */
+const dep=new Date('2027-03-25T06:00:00+02:00'),back=new Date('2027-03-29T03:25:00+03:00');
+function tick(){
+ const n=new Date(),el=document.getElementById('cd'),msg=document.getElementById('cdmsg');
+ if(n<dep){const s=Math.floor((dep-n)/1000);document.getElementById('d').textContent=Math.floor(s/86400);document.getElementById('h').textContent=Math.floor(s%86400/3600);document.getElementById('m').textContent=Math.floor(s%3600/60)}
+ else if(n<back){el.style.display='none';msg.textContent='אנחנו בבודפשט! תיהנו 🍻'}
+ else{el.style.display='none';msg.textContent='היה טיול אגדי. עד הפעם הבאה.'}
+}
+tick();setInterval(tick,30000);
+
+/* checklists */
+const B=[
+ ['bk1','סיור בפרלמנט','jegymester.hu · שישי 10:00 · כרטיס non-EEA (14,000 Ft)'],
+ ['bk2','בית החולים בסלע','sziklakorhaz.eu · שישי 14:30'],
+ ['bk3','שייט לילי על הדנובה','שישי 20:30 · מהרציפים ליד Vigadó tér'],
+ ['bk4','בית הכנסת הגדול (Dohány)','jegy.hu · ראשון 11:00 · דילוג על התור'],
+ ['bk5','חדר בריחה','ראשון 13:00 · ברובע 7'],
+ ['bk6','שולחנות: Mazel Tov (חמישי), ארוחת ערב (שישי), Menza (ראשון)','סוף שבוע של חג, מתמלא'],
+ ['bk7','רישום אורחים ב-Kis Portás','להוריד את האפליקציה, לפתוח את הקישור מהמארחות ולסרוק את הדרכונים של שלושתכם. בלי זה לא מקבלים הוראות כניסה'],
+ ['bk9','לשלוח למארחות כתובת ושעת הגעה','כתובת לחשבונית, ושעת הגעה משוערת (נחיתה 08:35, בעיר בערך ב-10:00)'],
+ ['bk10','לוקרים למזוודות','Lockers Budapest או Bounce · חמישי 10:00–15:15 וראשון 09:30–19:15'],
+ ['bk8','להוריד אפליקציות','Bolt · BudapestGO · Google Maps אופליין לבודפשט']
+];
+const K=[
+ ['pk1','דרכון בתוקף','ותעודה מזהה'],['pk2','כרטיס אשראי בלי מגע','והתראה לחברת האשראי'],['pk3','מעיל קל ושכבות','5–15 מעלות'],
+ ['pk4','נעליים נוחות להליכה','הולכים 15+ ק"מ ביום'],['pk5','מכנסיים ארוכים','לבתי הכנסת'],['pk6','מטען ומטען נייד','מפות כל היום'],
+ ['pk7','מתאם חשמל','שקע אירופאי, תקע ישראלי של 3 פינים לא נכנס'],['pk8','חבילת גלישה','או eSIM לאירופה'],['pk9','מטרייה קטנה','מרץ יכול להיות גשום'],
+ ['pk10','ביטוח נסיעות','']
+];
+function list(id,arr,bar){
+ const ul=document.getElementById(id);let saved={};
+ try{saved=JSON.parse(localStorage.getItem('bud-'+id)||'{}')}catch(e){}
+ ul.innerHTML=arr.map(a=>'<li><label><input type="checkbox" id="'+a[0]+'"'+(saved[a[0]]?' checked':'')+'><span class="t"><b>'+a[1]+'</b>'+(a[2]?'<span>'+a[2]+'</span>':'')+'</span></label></li>').join('');
+ const up=()=>{const c=[...ul.querySelectorAll('input')];const st={};c.forEach(x=>{if(x.checked)st[x.id]=1});document.getElementById(bar).style.width=(Object.keys(st).length/c.length*100)+'%';try{localStorage.setItem('bud-'+id,JSON.stringify(st))}catch(e){}};
+ ul.addEventListener('change',up);up();
+}
+list('booklist',B,'pb');list('packlist',K,'pp');
+
+
+/* currency */
+const rateEl=document.getElementById('crate'),ftEl=document.getElementById('cft'),ilEl=document.getElementById('cil');
+const num=v=>parseFloat(String(v).replace(/,/g,''))||0;
+const fmt=n=>n>=100?Math.round(n).toLocaleString('en-US'):(Math.round(n*10)/10).toString();
+try{const r=localStorage.getItem('bud-rate');if(r)rateEl.value=r}catch(e){}
+const R=()=>num(rateEl.value)/1000;
+function annotate(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('script,style,.ils,[data-noils],input'))return NodeFilter.FILTER_REJECT;return /\d\s?Ft\b/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{const f=document.createDocumentFragment();let last=0;const re=/(\d{1,3}(?:,\d{3})+|\d{3,})\s?Ft\b/g;let m;const s=n.nodeValue;
+  while(m=re.exec(s)){f.append(s.slice(last,m.index+m[0].length));const sp=document.createElement('span');sp.className='ils';sp.dataset.ft=num(m[1]);f.append(' ',sp);last=m.index+m[0].length}
+  f.append(s.slice(last));n.replaceWith(f)});
+ paint(root);
+}
+function paint(root){(root||document).querySelectorAll('.ils').forEach(s=>s.textContent='(≈'+fmt(s.dataset.ft*R())+' ₪)')}
+function conv(from){if(from==='ft')ilEl.value=fmt(num(ftEl.value)*R());else ftEl.value=Math.round(num(ilEl.value)/R()).toLocaleString('en-US')}
+function qt(){document.getElementById('qt').innerHTML=[1000,2500,5000,10000,14000,20000].map(v=>'<div><b>'+v.toLocaleString('en-US')+' Ft</b><span>≈ '+fmt(v*R())+' ₪</span></div>').join('')}
+ftEl.addEventListener('input',()=>conv('ft'));ilEl.addEventListener('input',()=>conv('il'));
+rateEl.addEventListener('input',()=>{if(R()>0){conv('ft');qt();paint(document);try{localStorage.setItem('bud-rate',rateEl.value)}catch(e){}}});
+conv('ft');qt();annotate(document.body);window.ilsReady=true;
+
+/* install */
+let dp=null;const ib=document.getElementById('inst'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(!standalone&&(ios))ib.hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!standalone)ib.hidden=false});
+ib.addEventListener('click',async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;ib.hidden=true}else document.getElementById('idlg').hidden=false});
+document.getElementById('idx').addEventListener('click',()=>document.getElementById('idlg').hidden=true);
+addEventListener('appinstalled',()=>ib.hidden=true);
+/* hidden sheet */
+const sh=document.getElementById('sh'),bg=document.getElementById('shbg');
+const openS=()=>{sh.classList.add('open');bg.classList.add('open')},closeS=()=>{sh.classList.remove('open');bg.classList.remove('open')};
+document.getElementById('moon').addEventListener('click',openS);
+document.getElementById('ver').addEventListener('click',openS);
+document.getElementById('shx').addEventListener('click',closeS);
+bg.addEventListener('click',closeS);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+}
+</script>
+<script>try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js')}catch(e){}</script>
+</body>
+</html>

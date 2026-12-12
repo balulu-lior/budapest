@@ -158,7 +158,7 @@ a{color:inherit}
 .alerts{display:grid;gap:12px}
 .alert{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--pap);border-radius:12px;padding:14px 16px}
 .alert .ic{width:34px;height:34px;border-radius:50%;background:var(--pap);color:#fff;display:grid;place-items:center;font-weight:800}
-.alert b{display:block;font-size:17px;margin-bottom:2px}
+.alert div>b{display:block;font-size:17px;margin-bottom:2px}
 .alert p{margin:0;font-size:15.5px}
 .alert.y{border-inline-start-color:var(--tram)}.alert.y .ic{background:var(--tram);color:#14211f}
 .alert.g{border-inline-start-color:var(--river)}.alert.g .ic{background:var(--river)}
@@ -186,7 +186,7 @@ a{color:inherit}
   <div class="alert"><span class="ic">!</span><div><b>אתם נוסעים בסוף שבוע של פסחא</b><p>שישי 26.3 (שישי הטוב) וראשון 28.3 הם חגים בהונגריה. סופרים, קניונים ושוק הענק סגורים בימים האלה. אטרקציות, מסעדות וברים פתוחים כרגיל, אבל כדאי להזמין שולחנות מראש. שבת היא יום רגיל, ולכן השוק הגדול נמצא ביום שבת במסלול.</p></div></div>
   <div class="alert"><span class="ic">⏰</span><div><b>בלילה שבין שבת לראשון מזיזים את השעון</b><p>ב-02:00 השעון בהונגריה קופץ ל-03:00, כלומר בלילה הגדול של שבת יש שעה אחת פחות. הטלפונים יתעדכנו לבד, ושעת הטיסה חזרה (23:15) כבר לפי השעון החדש.</p></div></div>
   <div class="alert y"><span class="ic">✡</span><div><b>בית הכנסת הגדול סגור בשבת</b><p>לכן הביקור בו ביום ראשון בבוקר. אין כניסה במכנסיים קצרים או בגופייה.</p></div></div>
-  <div class="alert g"><span class="ic">₣</span><div><b>כסף, תחבורה ומזג אוויר</b><p>כל מה שקשור לכסף נמצא בחלק הבא, עם מחשבון המרה. מוניות מזמינים באפליקציית <b>Bolt</b>, ותחבורה ציבורית דרך אפליקציית <b>BudapestGO</b>. בסוף מרץ בערך 5–15 מעלות: מעיל קל, שכבות ונעליים נוחות להליכה.</p></div></div>
+  <div class="alert g"><span class="ic">₣</span><div><b>תחבורה ולבוש</b><p>כל מה שקשור לכסף נמצא בחלק הבא, עם מחשבון המרה. מוניות מזמינים באפליקציית <b>Bolt</b>, ותחבורה ציבורית דרך אפליקציית <b>BudapestGO</b>. לבוש: מעיל קל, שכבות ונעליים נוחות להליכה (את התחזית רואים למעלה).</p></div></div>
   <div class="alert g"><span class="ic">🛂</span><div><b>בגבול</b><p>ישראלים נכנסים להונגריה בלי ויזה. מאז 2025 אירופה מפעילה רישום ביומטרי בגבול (EES): טביעות אצבע ותמונה בכניסה הראשונה, אז ייתכן תור בביקורת הדרכונים בנחיתה. אישור הכניסה האלקטרוני ETIAS עוד לא פועל ואין לו תאריך התחלה. כדאי לבדוק ב-europa.eu/etias חודש לפני הטיסה.</p></div></div>
   <div class="alert g"><span class="ic">🔌</span><div><b>חשמל, מים וטיפים</b><p>שקע אירופאי עגול (C/F, 230V). מטען ישראלי עם שני פינים עגולים נכנס, אבל תקע ישראלי של שלושה פינים לא נכנס, אז צריך מתאם. מי הברז ראויים לשתייה. טיפ במסעדה: בדרך כלל 10–15%, אבל קודם לבדוק בחשבון אם כבר הוסיפו דמי שירות (szervízdíj). אם כן, לא צריך להוסיף.</p></div></div>
   <div class="alert"><span class="ic">☎</span><div><b>מספרי חירום</b><p>חירום כללי: <b>112</b> · משטרת התיירות (באנגלית): <b>+36 1 438 8080</b> · שגרירות ישראל: Fullánk u. 8, טלפון <b>+36 1 392 6200</b>. לשמור את המספרים בטלפון לפני שיוצאים.</p></div></div>
@@ -641,7 +641,7 @@ conv('ft');qt();annotate(document.body);window.ilsReady=true;
 const WXC=c=>c===0?['☀️','בהיר']:c<=2?['🌤️','מעונן חלקית']:c===3?['☁️','מעונן']:c<=48?['🌫️','ערפל']:c<=57?['🌦️','טפטוף']:c<=67?['🌧️','גשם']:c<=77?['🌨️','שלג']:c<=82?['🌧️','ממטרים']:c<=86?['🌨️','שלג']:['⛈️','סופות'];
 const WN=['חמישי 25.3','שישי 26.3','שבת 27.3','ראשון 28.3'];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-let WXD=null; // array of 4 or null (climate)
+var WXD=null; // array of 4 or null (climate)
 async function loadWx(){
  const test=new URLSearchParams(location.search).has('wx');
  const today=new Date();today.setHours(0,0,0,0);

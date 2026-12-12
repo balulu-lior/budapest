@@ -663,10 +663,10 @@ async function loadWx(){
 function paintWx(test){
  const g=document.getElementById('wxg'),n=document.getElementById('wxn');
  if(!WXD){
-  g.innerHTML=WN.map(w=>'<div class="wxc"><small>'+w+'</small><div class="e">🌤️</div><b>13° / 4°</b><small>ממוצע לסוף מרץ</small></div>').join('');
+  g.innerHTML=WN.map(w=>'<div class="wxc"><small>'+w+'</small><div class="e">🌤️</div><b>13°</b><small>בלילה 4° · ממוצע</small></div>').join('');
   n.textContent='אלה ממוצעים רב-שנתיים, בערך 12–15 מעלות ביום ו-3–5 בלילה, עם כמה ימי גשם בחודש. התחזית האמיתית תופיע כאן אוטומטית כשיישארו פחות משבועיים לטיול, בערך מ-13.3.';
  }else{
-  g.innerHTML=WXD.map((x,i)=>x?'<div class="wxc"><small>'+(test?'יום '+(i+1):WN[i])+'</small><div class="e">'+WXC(x.c)[0]+'</div><b>'+x.hi+'° / '+x.lo+'°</b><small>'+WXC(x.c)[1]+'</small><span class="r">☔ '+x.p+'%</span></div>':'<div class="wxc"><small>'+WN[i]+'</small><div class="e">⏳</div><small>התחזית תגיע בקרוב</small></div>').join('');
+  g.innerHTML=WXD.map((x,i)=>x?'<div class="wxc"><small>'+(test?'יום '+(i+1):WN[i])+'</small><div class="e">'+WXC(x.c)[0]+'</div><b>'+x.hi+'°</b><small>בלילה '+x.lo+'°</small><small>'+WXC(x.c)[1]+'</small><span class="r">☔ '+x.p+'%</span></div>':'<div class="wxc"><small>'+WN[i]+'</small><div class="e">⏳</div><small>התחזית תגיע בקרוב</small></div>').join('');
   n.textContent=(test?'מצב בדיקה: התחזית ל-4 הימים הקרובים, כדי לראות איך זה ייראה. ':'תחזית מ-Open-Meteo, מתעדכנת בכל פתיחה של הדף. ')+(n.dataset.off?'אין חיבור: מוצגת התחזית האחרונה מ-'+n.dataset.off+'.':'')+(WXD.some(x=>x&&x.p>=50)?' ☔ יש יום עם סיכוי גבוה לגשם, כדאי לקחת מטרייה.':'');
  }
  const cur=[...document.querySelectorAll('#tabs button')].findIndex(b=>b.getAttribute('aria-selected')==='true');
@@ -675,7 +675,7 @@ function paintWx(test){
 function wxDay(i){
  const el=document.getElementById('wxd');if(!el)return;
  const x=WXD&&WXD[i];
- el.textContent=x?WXC(x.c)[0]+' '+x.hi+'° / '+x.lo+'° · ☔ '+x.p+'%'+(x.p>=50?' · לקחת מטרייה':''):(WXD===null?'🌤️ בערך 13° / 4° (ממוצע)':'');
+ el.textContent=x?WXC(x.c)[0]+' '+x.hi+'° ביום, '+x.lo+'° בלילה · ☔ '+x.p+'%'+(x.p>=50?' · לקחת מטרייה':''):(WXD===null?'🌤️ בערך 13° ביום, 4° בלילה (ממוצע)':'');
 }
 loadWx();
 

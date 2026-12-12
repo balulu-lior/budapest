@@ -95,7 +95,7 @@ a{color:inherit}
 .nav a:hover{border-color:var(--river)}
 </style>
 <nav class="nav"><div class="nowbar" id="nowbar" hidden></div><div class="scroll">
- <a href="kupa.html" style="background:var(--tram);color:#14211f;border-color:var(--tram)">💶 קופה</a><a href="#cal">📅 התראות</a><a href="#map">מפה</a><a href="#basics">טיסות ודירה</a><a href="#alerts">חשוב לדעת</a><a href="#money">כסף</a><a href="#days">המסלול</a><a href="#book">להזמין מראש</a><a href="#pack">מה לארוז</a>
+ <a href="kupa.html" style="background:var(--tram);color:#14211f;border-color:var(--tram)">💶 קופה</a><a href="#cal">📅 התראות</a><a href="#map">מפה</a><a href="#basics">טיסות ודירה</a><a href="#weather">🌤️ מזג אוויר</a><a href="#alerts">חשוב לדעת</a><a href="#money">כסף</a><a href="#days">המסלול</a><a href="#book">להזמין מראש</a><a href="#pack">מה לארוז</a>
 </div></nav>
 
 <style>
@@ -163,6 +163,23 @@ a{color:inherit}
 .alert.y{border-inline-start-color:var(--tram)}.alert.y .ic{background:var(--tram);color:#14211f}
 .alert.g{border-inline-start-color:var(--river)}.alert.g .ic{background:var(--river)}
 </style>
+<style>
+.wxg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wxc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.wxc .e{font-size:34px;line-height:1.1}
+.wxc b{display:block;font-family:"Secular One";font-weight:400;font-size:22px}
+.wxc small{display:block;color:var(--mute);font-size:13px}
+.wxc .r{font-size:13.5px;font-weight:700;color:#2f6fb5}
+.wxd{display:inline-block;margin-top:10px;background:#ffffff26;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+.wxd:empty{display:none}
+@media(max-width:520px){.wxg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="weather" style="padding-top:0"><div class="wrap">
+ <h2>מזג האוויר</h2>
+ <div class="wxg" id="wxg"></div>
+ <p class="note" id="wxn"></p>
+</div></section>
+
 <section class="band" id="alerts" style="padding-top:0"><div class="wrap">
  <h2>חשוב לדעת לפני שיוצאים</h2>
  <div class="alerts">
@@ -521,12 +538,13 @@ function show(i){
  const d=D[i];
  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
  day.style.setProperty('--c',d.c);
- day.innerHTML='<div class="dayhead"><h3>'+d.h+'</h3><p>'+d.p+'</p></div><ol class="tl">'+d.st.map((s,j)=>'<li data-k="'+i+'-'+j+'" class="st '+s[5]+'"><time>'+s[0]+'</time><div class="box"><h4>'+(s[1]!==''?'<span class="num" style="background:'+(s[1]==='0'?'#14211f':d.c)+'">'+(s[1]==='0'?'⌂':s[1])+'</span>':'')+s[2]+'</h4><p>'+s[3]+'</p>'+((()=>{const k=WX[s[2]]||(s[1]!==''&&s[1]!=='0'&&s[1]!=='20'?WK[+s[1]]:'');return k?'<figure class="ph" data-w="'+k+'"><img alt="'+s[2].replace(/"/g,'')+'" loading="lazy"><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(k)+'">תמונה: ויקיפדיה</a></figure>':''})())+(s[4].length?'<div class="chips">'+s[4].map(chip).join('')+'</div>':'')+(s[6]?'':'')+'</div></li>').join('')+'</ol>';
+ day.innerHTML='<div class="dayhead"><h3>'+d.h+'</h3><p>'+d.p+'</p><span class="wxd" id="wxd"></span></div><ol class="tl">'+d.st.map((s,j)=>'<li data-k="'+i+'-'+j+'" class="st '+s[5]+'"><time>'+s[0]+'</time><div class="box"><h4>'+(s[1]!==''?'<span class="num" style="background:'+(s[1]==='0'?'#14211f':d.c)+'">'+(s[1]==='0'?'⌂':s[1])+'</span>':'')+s[2]+'</h4><p>'+s[3]+'</p>'+((()=>{const k=WX[s[2]]||(s[1]!==''&&s[1]!=='0'&&s[1]!=='20'?WK[+s[1]]:'');return k?'<figure class="ph" data-w="'+k+'"><img alt="'+s[2].replace(/"/g,'')+'" loading="lazy"><a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(k)+'">תמונה: ויקיפדיה</a></figure>':''})())+(s[4].length?'<div class="chips">'+s[4].map(chip).join('')+'</div>':'')+(s[6]?'':'')+'</div></li>').join('')+'</ol>';
  // tips are stored as index 5 when not a class; handle separately
  try{localStorage.setItem('bud-day',i)}catch(e){}
  loadImgs(day);
  if(window.ilsReady)annotate(day);
  if(typeof markNow==='function')markNow();
+ if(typeof wxDay==='function')wxDay(i);
 }
 // move tips: entries with text in [5] that isn't a class name
 D.forEach(d=>d.st.forEach(s=>{if(s[5]&&!['rest','night'].includes(s[5])){s[3]+='<span class="tip" style="display:block">💡 '+s[5]+'</span>';s[5]=''}}));
@@ -618,6 +636,48 @@ function qt(){document.getElementById('qt').innerHTML=[1000,2500,5000,10000,1400
 ftEl.addEventListener('input',()=>conv('ft'));ilEl.addEventListener('input',()=>conv('il'));
 rateEl.addEventListener('input',()=>{if(R()>0){conv('ft');qt();paint(document);try{localStorage.setItem('bud-rate',rateEl.value)}catch(e){}}});
 conv('ft');qt();annotate(document.body);window.ilsReady=true;
+
+/* weather */
+const WXC=c=>c===0?['☀️','בהיר']:c<=2?['🌤️','מעונן חלקית']:c===3?['☁️','מעונן']:c<=48?['🌫️','ערפל']:c<=57?['🌦️','טפטוף']:c<=67?['🌧️','גשם']:c<=77?['🌨️','שלג']:c<=82?['🌧️','ממטרים']:c<=86?['🌨️','שלג']:['⛈️','סופות'];
+const WN=['חמישי 25.3','שישי 26.3','שבת 27.3','ראשון 28.3'];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let WXD=null; // array of 4 or null (climate)
+async function loadWx(){
+ const test=new URLSearchParams(location.search).has('wx');
+ const today=new Date();today.setHours(0,0,0,0);
+ const ds=test?[0,1,2,3].map(k=>ymd(new Date(today.getTime()+k*864e5))):['2027-03-25','2027-03-26','2027-03-27','2027-03-28'];
+ const last=ymd(new Date(today.getTime()+15*864e5));
+ let cache=null;try{cache=JSON.parse(localStorage.getItem('bud-wx')||'null')}catch(e){}
+ if(!test&&ds[0]>last){WXD=null}
+ else{
+  const end=ds[3]<last?ds[3]:last;
+  try{
+   const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.4979&longitude=19.0402&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FBudapest&start_date='+ds[0]+'&end_date='+end);
+   if(!r.ok)throw 0;const j=(await r.json()).daily;
+   WXD=ds.map(d=>{const k=j.time.indexOf(d);return k<0?null:{c:j.weather_code[k],hi:Math.round(j.temperature_2m_max[k]),lo:Math.round(j.temperature_2m_min[k]),p:j.precipitation_probability_max[k]}});
+   if(!test)try{localStorage.setItem('bud-wx',JSON.stringify({at:Date.now(),d:WXD}))}catch(e){}
+  }catch(e){WXD=cache&&!test?cache.d:null;if(cache&&!test)document.getElementById('wxn').dataset.off=new Date(cache.at).toLocaleString('he-IL')}
+ }
+ paintWx(test);
+}
+function paintWx(test){
+ const g=document.getElementById('wxg'),n=document.getElementById('wxn');
+ if(!WXD){
+  g.innerHTML=WN.map(w=>'<div class="wxc"><small>'+w+'</small><div class="e">🌤️</div><b>13° / 4°</b><small>ממוצע לסוף מרץ</small></div>').join('');
+  n.textContent='אלה ממוצעים רב-שנתיים, בערך 12–15 מעלות ביום ו-3–5 בלילה, עם כמה ימי גשם בחודש. התחזית האמיתית תופיע כאן אוטומטית כשיישארו פחות משבועיים לטיול, בערך מ-13.3.';
+ }else{
+  g.innerHTML=WXD.map((x,i)=>x?'<div class="wxc"><small>'+(test?'יום '+(i+1):WN[i])+'</small><div class="e">'+WXC(x.c)[0]+'</div><b>'+x.hi+'° / '+x.lo+'°</b><small>'+WXC(x.c)[1]+'</small><span class="r">☔ '+x.p+'%</span></div>':'<div class="wxc"><small>'+WN[i]+'</small><div class="e">⏳</div><small>התחזית תגיע בקרוב</small></div>').join('');
+  n.textContent=(test?'מצב בדיקה: התחזית ל-4 הימים הקרובים, כדי לראות איך זה ייראה. ':'תחזית מ-Open-Meteo, מתעדכנת בכל פתיחה של הדף. ')+(n.dataset.off?'אין חיבור: מוצגת התחזית האחרונה מ-'+n.dataset.off+'.':'')+(WXD.some(x=>x&&x.p>=50)?' ☔ יש יום עם סיכוי גבוה לגשם, כדאי לקחת מטרייה.':'');
+ }
+ const cur=[...document.querySelectorAll('#tabs button')].findIndex(b=>b.getAttribute('aria-selected')==='true');
+ wxDay(cur<0?0:cur);
+}
+function wxDay(i){
+ const el=document.getElementById('wxd');if(!el)return;
+ const x=WXD&&WXD[i];
+ el.textContent=x?WXC(x.c)[0]+' '+x.hi+'° / '+x.lo+'° · ☔ '+x.p+'%'+(x.p>=50?' · לקחת מטרייה':''):(WXD===null?'🌤️ בערך 13° / 4° (ממוצע)':'');
+}
+loadWx();
 
 /* install */
 let dp=null;const ib=document.getElementById('inst'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
